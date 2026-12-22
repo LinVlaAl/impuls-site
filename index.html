@@ -17,16 +17,18 @@
     --accent: #15446d;
     --accent-dark: #0e2f4d;
     --accent2: #ffc11e;
+    --cta: #e0301e;
+    --cta-dark: #b3250f;
     --bg: #f3f5f8;
     --card: #ffffff;
     --text: #1f2d3d;
     --muted: #5d788f;
-    --line: #e3e9f0;
+    --line: #d8e0e9;
     --soft: #f2f6fa;
     --grad: linear-gradient(135deg, #1d5c8f 0%, #15446d 55%, #0e2f4d 100%);
     --shadow-sm: 0 1px 2px rgba(14,47,77,.05), 0 2px 10px rgba(14,47,77,.06);
     --shadow-md: 0 6px 24px rgba(14,47,77,.12);
-    --radius: 14px;
+    --radius: 8px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -47,14 +49,6 @@
     background: #fff;
     box-shadow: 0 1px 0 var(--line), 0 4px 18px rgba(14,47,77,.08);
   }
-  /* Блюр только на десктопе: на мобильных backdrop-filter делает шапку контейнером
-     для position:fixed и ломает нижнюю навигацию */
-  @media (min-width: 721px) {
-    .site-header {
-      background: rgba(255,255,255,.94);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    }
-  }
   .header-in {
     max-width: 100%; margin: 0 auto; padding: 10px 20px;
     display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
@@ -66,7 +60,7 @@
   nav.main-nav { margin-left: auto; display: flex; gap: 3px; flex-wrap: wrap; }
   nav.main-nav a {
     text-decoration: none; color: var(--accent); font-weight: 600;
-    padding: 8px 14px; border-radius: 9px; font-size: 13.5px;
+    padding: 8px 13px; border-radius: 4px; font-size: 13.5px;
     transition: background .15s ease, color .15s ease, box-shadow .15s ease;
   }
   nav.main-nav a:hover { background: var(--soft); }
@@ -79,12 +73,12 @@
   /* Главная */
   .hero {
     position: relative; overflow: hidden;
-    background: var(--grad); color: #fff; border-radius: 18px;
+    background: var(--grad); color: #fff; border-radius: 10px;
     padding: 46px 42px; margin: 4px 0 26px; box-shadow: var(--shadow-md);
   }
   .hero::before {
     content: ""; position: absolute; right: -140px; top: -150px; width: 400px; height: 400px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(255,193,30,.30), transparent 65%);
+    border-radius: 50%; background: radial-gradient(circle, rgba(224,48,30,.30), transparent 65%);
     pointer-events: none;
   }
   .hero::after {
@@ -98,12 +92,12 @@
   .hero .accent-word { color: var(--accent2); }
   .btn {
     display: inline-block; text-decoration: none; font-weight: 600;
-    padding: 12px 26px; border-radius: 10px; cursor: pointer; border: none; font: inherit; font-size: 14px;
+    padding: 12px 26px; border-radius: 4px; cursor: pointer; border: none; font: inherit; font-size: 14px;
     transition: background .15s ease, box-shadow .15s ease, transform .12s ease;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-yellow { background: var(--accent2); color: var(--accent-dark); box-shadow: 0 3px 14px rgba(255,193,30,.35); }
-  .btn-yellow:hover { background: #eeb316; box-shadow: 0 5px 18px rgba(255,193,30,.45); }
+  .btn-yellow { background: var(--cta); color: #fff; box-shadow: 0 3px 14px rgba(224,48,30,.35); }
+  .btn-yellow:hover { background: var(--cta-dark); box-shadow: 0 5px 18px rgba(224,48,30,.4); }
   .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
   .btn-ghost:hover { background: rgba(255,255,255,.14); border-color: #fff; }
   .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -114,14 +108,14 @@
     transition: box-shadow .18s ease, transform .18s ease;
   }
   .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-  .card h3 { margin: 0 0 7px; color: var(--accent); font-size: 15px; border-left: 4px solid var(--accent2); padding-left: 10px; line-height: 1.3; }
+  .card h3 { margin: 0 0 7px; color: var(--accent); font-size: 15px; border-left: 4px solid var(--cta); padding-left: 10px; line-height: 1.3; }
   .card p { margin: 0; font-size: 13.5px; color: #35506b; }
   .stat-strip {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 14px; margin: 24px 0;
   }
   .stat {
-    background: var(--grad); color: #fff; border-radius: 12px; padding: 16px 18px; text-align: center;
+    background: var(--grad); color: #fff; border-radius: 6px; padding: 16px 18px; text-align: center;
     box-shadow: var(--shadow-sm);
   }
   .stat b { display: block; font-size: 24px; color: var(--accent2); font-variant-numeric: tabular-nums; line-height: 1.15; }
@@ -131,7 +125,7 @@
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
   }
-  .series-block h2 { margin: 0 0 6px; color: var(--accent); font-size: 18px; border-left: 4px solid var(--accent2); padding-left: 11px; line-height: 1.3; }
+  .series-block h2 { margin: 0 0 6px; color: var(--accent); font-size: 18px; border-left: 4px solid var(--cta); padding-left: 11px; line-height: 1.3; }
   .series-block .series-desc { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
 
   .series-photos { display: flex !important; flex-wrap: wrap !important; justify-content: center !important;
@@ -195,7 +189,7 @@
   .requisites a:hover { text-decoration: underline; }
   .section > h2 {
     margin: 0 0 14px; font-size: 15.5px; color: var(--accent);
-    border-left: 4px solid var(--accent2); padding-left: 10px;
+    border-left: 4px solid var(--cta); padding-left: 10px;
     text-transform: uppercase; letter-spacing: .3px;
   }
   .sub {
@@ -247,14 +241,36 @@
     background: var(--accent-dark); color: #cfe0ee; font-size: 12.5px;
     padding: 26px clamp(14px, 2.5vw, 44px); margin-top: 28px;
   }
-  .footer-in { max-width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: space-between; }
-  .footer-in a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.25); transition: color .15s ease, border-color .15s ease; }
-  .footer-in a:hover { color: var(--accent2); border-color: var(--accent2); }
+  /* Топбар над шапкой */
+  .topbar { background: var(--accent-dark); color: #cfe0ee; font-size: 12px; }
+  .topbar-in { max-width: 100%; margin: 0 auto; padding: 6px 20px; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; }
+  .topbar a { color: #fff; text-decoration: none; font-weight: 600; }
+  .topbar a:hover { color: var(--accent2); }
+  .topbar-left { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .topbar-right span { color: #9db8cf; }
+  @media (max-width: 720px) { .topbar-right { display: none; } .topbar-in { padding: 6px 14px; } }
+  /* Подвал-колонки */
+  .site-footer {
+    background: var(--accent-dark); color: #cfe0ee; font-size: 13px;
+    padding: 34px clamp(14px, 2.5vw, 44px) 18px; margin-top: 28px;
+    border-top: 3px solid var(--cta);
+  }
+  .footer-grid { max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+  .fcol { display: flex; flex-direction: column; gap: 6px; }
+  .fbrand { font-size: 20px; font-weight: 800; letter-spacing: 1px; color: #fff; line-height: 1.1; }
+  .fsub { color: #9db8cf; font-size: 12px; }
+  .ftext { color: #9db8cf; font-size: 12.5px; line-height: 1.55; margin: 8px 0 0; max-width: 400px; }
+  .ftitle { color: #fff; font-weight: 700; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 6px; margin-bottom: 4px; }
+  .fcol a { color: #dbe7f2; text-decoration: none; font-size: 13px; transition: color .15s ease; }
+  .fcol a:hover { color: var(--accent2); }
+  .fcol span { color: #9db8cf; font-size: 12.5px; }
+  .footer-bottom { max-width: 100%; margin: 24px auto 0; border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 11px; color: #8aa4bc; }
+  @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
   /* Админ-панель */
   #adminBtn {
     position: fixed; right: 18px; bottom: 18px; z-index: 1000;
     background: var(--accent2); color: var(--accent-dark);
-    border: none; border-radius: 24px; padding: 10px 18px;
+    border: none; border-radius: 6px; padding: 10px 18px;
     font: inherit; font-weight: 700; cursor: pointer;
     box-shadow: 0 4px 14px rgba(21,68,109,.3); transition: background .15s ease, box-shadow .15s ease;
   }
@@ -263,7 +279,7 @@
   #ceBtn {
     position: fixed; right: 18px; bottom: 64px; z-index: 1000;
     background: var(--accent2); color: var(--accent-dark);
-    border: none; border-radius: 24px; padding: 10px 18px;
+    border: none; border-radius: 6px; padding: 10px 18px;
     font: inherit; font-weight: 700; cursor: pointer;
     box-shadow: 0 4px 14px rgba(21,68,109,.3); transition: background .15s ease, box-shadow .15s ease;
   }
@@ -327,13 +343,13 @@
     background: #eef2f6; opacity: .7; cursor: not-allowed;
   }
   /* Корзина */
-  #cartBtn { border: none; background: var(--accent2); color: var(--accent-dark); font: inherit; font-weight: 700; border-radius: 9px; padding: 8px 14px; cursor: pointer; transition: background .15s ease, box-shadow .15s ease; }
-  #cartBtn:hover { background: #eeb316; box-shadow: 0 3px 12px rgba(255,193,30,.4); }
-  #cartBtn .cnt { background: var(--accent-dark); color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 12px; margin-left: 4px; }
+  #cartBtn { border: none; background: var(--cta); color: #fff; font: inherit; font-weight: 700; border-radius: 4px; padding: 8px 14px; cursor: pointer; transition: background .15s ease, box-shadow .15s ease; }
+  #cartBtn:hover { background: var(--cta-dark); box-shadow: 0 3px 12px rgba(224,48,30,.4); }
+  #cartBtn .cnt { background: #fff; color: var(--cta-dark); border-radius: 10px; padding: 1px 7px; font-size: 12px; margin-left: 4px; }
   .cart-overlay { position: fixed; inset: 0; background: rgba(14,47,77,.55); z-index: 2000; display: none; align-items: flex-start; justify-content: center; padding: 4vh 12px; }
   .cart-overlay.open { display: flex; }
   .cart-modal { background: #fff; border-radius: 16px; width: 660px; max-width: 96vw; max-height: 92vh; overflow-y: auto; padding: 20px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-  .cart-modal h3 { margin: 0 0 10px; color: var(--accent); font-size: 16px; border-left: 4px solid var(--accent2); padding-left: 9px; }
+  .cart-modal h3 { margin: 0 0 10px; color: var(--accent); font-size: 16px; border-left: 4px solid var(--cta); padding-left: 9px; }
   .cart-item { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 12.5px; background: #fff; }
   .cart-item .ci-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
   .cart-item b { color: var(--accent); }
@@ -366,7 +382,7 @@
     .brand .tm-sub { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
     #cartBtn { padding: 7px 10px; font-size: 12.5px; flex-shrink: 0; }
     /* Hero и заголовки */
-    .hero { padding: 26px 20px; border-radius: 14px; }
+    .hero { padding: 26px 20px; border-radius: 8px; }
     .hero h1 { font-size: 24px; }
     .page-title { font-size: 24px; }
     .field input, .field select, .field textarea { font-size: 16px; padding: 8px 10px; }
@@ -427,7 +443,7 @@
   .imp-mode label { display:block; margin:4px 0; }
   .imp-mode input { margin-right:8px; accent-color:var(--accent); }
   .imp-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:14px; }
-  .imp-tile { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow-sm); }
+  .imp-tile { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; box-shadow:var(--shadow-sm); }
   .imp-tile .imp-cap { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
   .imp-tile .imp-val { font-size:26px; font-weight:800; margin-top:3px; font-variant-numeric:tabular-nums; color:var(--accent); }
   .imp-tile .imp-val small { font-size:14px; font-weight:600; color:var(--muted); }
@@ -465,7 +481,7 @@
 
 <style>
 /* ===== ИМПУЛЬС · дополнения сборки 2.2 ===== */
-.xs-news { background:#0a3d6b; color:#fff; border-radius:12px; padding:12px 16px; margin:0 0 14px; font-size:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.xs-news { background:#0a3d6b; color:#fff; border-radius:8px; padding:12px 16px; margin:0 0 14px; font-size:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
 .xs-news b { color:#ffc11e; }
 .xs-news .xs-news-close { margin-left:auto; background:none; border:none; color:#fff; cursor:pointer; font-size:16px; }
 .xs-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; align-items:center; }
@@ -480,7 +496,7 @@
 .xs-out table { border-collapse:collapse; width:100%; font-size:13px; margin-top:8px; }
 .xs-out td, .xs-out th { border:1px solid var(--line); padding:5px 8px; text-align:left; }
 .xs-out th { background:#f2f6fa; }
-.xs-variant { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:8px 0; }
+.xs-variant { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
 .xs-variant .v-head { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .xs-stock { display:inline-block; background:#e6f6e6; color:#1d6b2a; border-radius:10px; padding:2px 8px; font-size:11.5px; }
 .xs-modal { position:fixed; inset:0; background:rgba(10,25,40,.55); display:none; align-items:center; justify-content:center; z-index:4000; padding:16px; }
@@ -587,6 +603,17 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 </head>
 <body>
 
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="topbar-left">
+      <a data-req="tel" href="tel:+74952550339">+7 (495) 255-03-39</a>
+      <a data-req="mail" href="mailto:info@sstmk.ru">info@sstmk.ru</a>
+    </div>
+    <div class="topbar-right">
+      <span>ГК «Системотехника» — питание + охлаждение · официальный сайт: </span><a href="https://sstmk.ru" target="_blank" rel="noopener">sstmk.ru</a>
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <div class="header-in">
     <div class="brand">
@@ -1910,7 +1937,7 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 
 
 <style>
-.quiz-card{border:2px solid #1b3a5c;border-radius:12px;padding:28px;background:#f8fafc;margin:34px 0}
+.quiz-card{border:1px solid #c9d6e2;border-radius:8px;padding:28px;background:#f8fafc;margin:34px 0}
 .quiz-card h2{color:#1b3a5c;margin:0 0 10px}
 .quiz-start{text-align:center;padding:10px 0}
 .quiz-start p{max-width:720px;margin:8px auto;color:#33475b}
@@ -2588,10 +2615,33 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 </main>
 
 <footer class="site-footer">
-  <div class="footer-in">
-    <div><span id="footerTm">ИМПУЛЬС</span> • <span id="footerOrg">ООО «Системотехника»</span></div>
-    <div><span data-req="addr">125239, г. Москва, ул. Коптевская, д. 73, стр. 1</span> • <a data-req="tel" href="tel:+74952550339">+7 (495) 255-03-39</a> • <a data-req="mail" href="mailto:info@sstmk.ru">info@sstmk.ru</a></div>
-    <div style="opacity:.6; font-size:11px; flex-basis:100%;">сборка 2.0 • панель под паролем • инженерные калькуляторы ×25 • корзина • цены и цены опций • Битрикс24 • N+M • сценарии применения • экспресс-подбор • центр загрузок • журнал • питание + охлаждение от ГК «Системотехника» • опросный лист выверен по XLSX-версии и листу подбора DX для ЦОД • нормативная база: СП 541.1325800.2024, ГОСТ Р 58541, ASHRAE TC 9.9 (5-е изд., 2021), ТР ТС/ТР ЕАЭС • данные по мануалам и официальным данным </div>
+  <div class="footer-grid">
+    <div class="fcol fcol-brand">
+      <div class="fbrand" id="footerTm">ИМПУЛЬС</div>
+      <div class="fsub"><span id="footerOrg">ООО «Системотехника»</span> · прецизионное кондиционирование</div>
+      <p class="ftext">Технологический холод с заводской поддержкой: линейка 3,5–120 кВт для ЦОД, серверных и промышленности. Подбор по опросному листу, поставка, монтаж и ПНР, сервис и ЗИП.</p>
+    </div>
+    <div class="fcol">
+      <div class="ftitle">Разделы</div>
+      <a href="#products">Продукция</a>
+      <a href="#usecases">Применение</a>
+      <a href="#select">Подбор</a>
+      <a href="#eng">Инженерия</a>
+      <a href="#survey">Опросный лист</a>
+      <a href="#downloads">Загрузки</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <div class="fcol">
+      <div class="ftitle">Контакты</div>
+      <span data-req="addr">125239, г. Москва, ул. Коптевская, д. 73, стр. 1</span>
+      <a data-req="tel" href="tel:+74952550339">+7 (495) 255-03-39</a>
+      <a data-req="mail" href="mailto:info@sstmk.ru">info@sstmk.ru</a>
+      <a data-req="site" href="https://sstmk.ru">www.sstmk.ru</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2013–2026 ООО «Системотехника» · питание + охлаждение от ГК «Системотехника»</div>
+    <div style="opacity:.6;">сборка 2.2 • панель под паролем • инженерные калькуляторы ×25 • корзина • цены и цены опций • Битрикс24 • N+M • сценарии применения • экспресс-подбор • центр загрузок • журнал • опросный лист выверен по XLSX-версии и листу подбора DX для ЦОД • нормативная база: СП 541.1325800.2024, ГОСТ Р 58541, ASHRAE TC 9.9 (5-е изд., 2021), ТР ТС/ТР ЕАЭС • данные по мануалам и официальным данным</div>
   </div>
 </footer>
 
