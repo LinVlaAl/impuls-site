@@ -1,0 +1,11 @@
+{
+  "name": "impuls-site-checks",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Local checks for the static Impuls website",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check:js": "node tools/check-javascript.cjs index.html sw.js visitor-counter.js",
+    "test": "npm run check:js && node --test"
+  }
+}
