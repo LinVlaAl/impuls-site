@@ -42,6 +42,7 @@ def main():
     from psychrometric_corrections import correct_psychrometrics
     from hydronic_corrections import correct_hydronics
     from pipe_corrections import correct_pipes
+    from humidity_corrections import correct_humidity
     ph_re = re.compile(r'%%ASSET_(\d{3})%%')
     out = []
     for mrec in manifest['parts']:
@@ -52,6 +53,7 @@ def main():
         content = correct_psychrometrics(mrec['name'], content)
         content = correct_hydronics(mrec['name'], content)
         content = correct_pipes(mrec['name'], content)
+        content = correct_humidity(mrec['name'], content)
         missing = set(int(m.group(1)) for m in ph_re.finditer(content)) - set(asset_uri)
         if missing:
             sys.exit(f'{mrec["name"]}: неизвестные ассеты {sorted(missing)}')
