@@ -42,6 +42,7 @@ try:
             page.locator('#cartClose').click()
             assert 'Корзина изменилась' in page.locator('#surveySnapshotStatus').inner_text()
             assert page.locator('#surveyCartSnapshot').input_value() == snapshot
+            page.reload(); page.wait_for_load_state('networkidle')
             page.locator('#cartBtn').click(); page.locator('#cartToSurvey').click()
             assert 'соответствует' in page.locator('#surveySnapshotStatus').inner_text()
             snapshot = page.locator('#surveyCartSnapshot').input_value()
