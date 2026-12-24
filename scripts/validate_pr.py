@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browsers', nargs='+', choices=['chromium', 'firefox', 'webkit'], default=['chromium'])
+    parser.add_argument('--suite', choices=['survey', 'full'], default='survey', help='Survey acceptance or all local engineering/offline regressions')
     parser.add_argument('--report-dir', default='artifacts/pr-check')
     parser.add_argument('--timeout', type=int, default=180, help='Timeout per process, seconds')
     args = parser.parse_args()
@@ -27,9 +28,13 @@ def main():
     cases = [('source-build', 'tests/test_site_corrections.py', None)]
     cases += [('defaults-' + browser, 'tests/test_survey_defaults_browser.py', browser) for browser in dict.fromkeys(args.browsers)]
     cases += [(name, 'tests/test_survey_' + name + '_browser.py', 'chromium') for name in ['conflicts', 'draft', 'journey']]
+    if args.suite == 'full':
+        cases += [(name, 'tests/test_' + name + '_browser.py', 'chromium') for name in ['calculators', 'psychrometrics', 'hydronics', 'pipes', 'humidity', 'energy', 'pump', 'valve', 'offline']]
     for name, script, browser in cases:
         env = os.environ.copy()
         env.pop('BROWSER', None)
+        # Acceptance must use this checkout, never an inherited production URL.
+        env.pop('IMPUL_TEST_URL', None)
         if browser:
             env['BROWSER'] = browser
         command = [sys.executable, script]
@@ -56,7 +61,7 @@ def main():
             if name == 'source-build':
                 break  # Never test a stale build after a failed source check.
     ok = len(results) == len(cases) and all(item['exit_code'] == 0 for item in results)
-    print('Report: ' + str(summary), flush=True)
+    print('Report:', summary, flush=True)
     return 0 if ok else 1
 
 if __name__ == '__main__':
