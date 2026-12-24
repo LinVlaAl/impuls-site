@@ -71,6 +71,12 @@ def main():
         else:
             out.append(mrec['lead'] + mrec['open'] + content + mrec['close'])
     html = ''.join(out)
+    with open(os.path.join(ROOT, 'js', '10-surveyDraft.js'), encoding='utf-8') as f:
+        draft_js = f.read()
+    before, end, after = html.rpartition('</body>')
+    if not end:
+        sys.exit('Не найден закрывающий body для модуля черновика.')
+    html = before + '<script>\n' + draft_js + '\n</script>\n' + end + after
     from kvant_brochures import prepare_kvant_brochures
     html = prepare_kvant_brochures(html, ROOT)
     with open(OUT, 'w', encoding='utf-8') as f:
