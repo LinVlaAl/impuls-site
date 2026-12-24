@@ -82,6 +82,15 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     sha = hashlib.sha256(html.encode('utf-8')).hexdigest()
+    sw_path = os.path.join(ROOT, 'sw.js')
+    with open(sw_path, encoding='utf-8') as f:
+        sw = f.read()
+    sw, count = re.subn(r"const CACHE = PREFIX \+ '[^']+';",
+                        "const CACHE = PREFIX + 'shell-" + sha[:24] + "';", sw)
+    if count != 1:
+        sys.exit('Не найден единственный маркер версии Service Worker.')
+    with open(sw_path, 'w', encoding='utf-8') as f:
+        f.write(sw)
     print('Собрано: %s (%d символов)' % (OUT, len(html)))
     print('SHA256: %s' % sha[:24])
     print('Технические исправления применены; ссылки на буклеты сохранены.')
