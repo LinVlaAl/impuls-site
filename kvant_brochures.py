@@ -1,27 +1,22 @@
 """Публикация технических справок «Квант» при штатной сборке сайта."""
 from pathlib import Path
 from html import escape
-import hashlib
 import json
 import re
-from urllib.request import Request, urlopen
 
 
 def prepare_kvant_brochures(html, root):
     root = Path(root)
     models = json.loads((root / 'brochures/kvant.json').read_text(encoding='utf-8'))['models']
-    for model in models:
-        target = root / 'brochures' / model['file']
-        if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == model['sha256']:
-            continue
-        request = Request(model['url'], headers={'User-Agent': 'Impuls-site-build/1.0'})
-        with urlopen(request, timeout=60) as response:
-            data = response.read()
-        if not data.startswith(b'%PDF-') or hashlib.sha256(data).hexdigest() != model['sha256']:
-            raise ValueError('Некорректный PDF: ' + model['file'])
-        temporary = target.with_suffix('.pdf.tmp')
-        temporary.write_bytes(data)
-        temporary.replace(target)
+    if any(not (root / 'brochures' / m['file']).is_file() for m in models):
+        import importlib.util
+        import subprocess
+        import sys
+        packages = {'reportlab': 'reportlab==5.1.0', 'PIL': 'Pillow==13.0.0'}
+        missing = [package for module, package in packages.items() if importlib.util.find_spec(module) is None]
+        if missing:
+            subprocess.check_call([sys.executable, '-m', 'pip', 'install', *missing])
+        subprocess.check_call([sys.executable, str(root / 'brochures/build_kvant.py')])
 
     def link(model, short=False):
         label = '⬇ PDF' if short else escape(model['name']) + ' — PDF'
