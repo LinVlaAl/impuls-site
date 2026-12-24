@@ -1,0 +1,40 @@
+name: Validate pull requests
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements-test.txt
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Test acceptance runner
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          python -u tests/test_validate_pr.py 2>&1 | tee artifacts/runner-unit.log
+      - name: Build and verify full suite
+        run: python -u scripts/validate_pr.py --suite full --browsers chromium firefox webkit
+      - name: Upload acceptance logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-acceptance-logs
+          path: |
+            artifacts/pr-check/
+            artifacts/runner-unit.log
+          if-no-files-found: warn
+          retention-days: 7
