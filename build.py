@@ -46,6 +46,7 @@ def main():
     from energy_corrections import correct_energy
     from pump_corrections import correct_pump
     from valve_corrections import correct_valve
+    from release_corrections import correct_release
     ph_re = re.compile(r'%%ASSET_(\d{3})%%')
     out = []
     for mrec in manifest['parts']:
@@ -60,6 +61,7 @@ def main():
         content = correct_energy(mrec['name'], content)
         content = correct_pump(mrec['name'], content)
         content = correct_valve(mrec['name'], content)
+        content = correct_release(mrec['name'], content)
         missing = set(int(m.group(1)) for m in ph_re.finditer(content)) - set(asset_uri)
         if missing:
             sys.exit(f'{mrec["name"]}: неизвестные ассеты {sorted(missing)}')
