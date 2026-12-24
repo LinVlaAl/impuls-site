@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "activation_commit": "242aa39e3a41de90f3613b95d62f432a720948b2",
+  "rollback_before_release": "af055205ff73ec3b539e27298311ae859abbdfc8",
+  "site": "https://linvlaal.github.io/impuls-site/",
+  "http_status": 200,
+  "deployed_html_sha256": "0a2c780f4bab79084412fc5c7f63af9a704a51f4b46ae60831638affa75e7164",
+  "matches_local_build_from_exact_github_commit": true,
+  "shared_cart_pricing_present": true,
+  "survey_snapshot_present": true,
+  "local_browser_suites_passed": 12,
+  "local_build_passed": true,
+  "source_checks_passed": true,
+  "production_survey_journey_passed": true,
+  "production_viewports": ["320x568", "390x844", "1440x900"],
+  "production_checks": ["empty form rejected", "contact validated", "mixed series transferred", "per-position options protocols and notes preserved", "total quantity correct", "repeat replaces snapshot", "manual fields preserved", "downloaded TXT includes snapshot once", "no page overflow", "no uncaught JavaScript errors"],
+  "not_tested": ["physical phones", "Safari/iOS", "actual email delivery", "CRM delivery"],
+  "limitations": ["survey does not persist across reload", "missing option price still means no surcharge under existing business rules"],
+  "package": "https://ask.chadgpt.ru/api/files/81be8c1a5b9e4d31a67cebe71812d4bb"
+}
