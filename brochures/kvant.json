@@ -1,0 +1,30 @@
+{
+  "title": "Импульс Квант — технические справки",
+  "pages": 2,
+  "models": [
+    {
+      "name": "Импульс Квант-003 (split)",
+      "file": "impuls_p003_split_brochure.pdf",
+      "url": "https://ask.chadgpt.ru/api/files/e40edbbe632845dfb42e46940b73c49c",
+      "sha256": "e50fcec102f8d783ebc94202b33c17c461387ca4d4e79a4cbcb2f9929d6c18eb"
+    },
+    {
+      "name": "Импульс Квант-007 (split)",
+      "file": "impuls_p007_split_brochure.pdf",
+      "url": "https://ask.chadgpt.ru/api/files/766fa2968b8f4ba6a57d93ffd5897be7",
+      "sha256": "76f3e88a70ff64d5c5a3c6e0230f25f63ded620238eb5a596a355c218d0e3920"
+    },
+    {
+      "name": "Импульс Квант-012 (split)",
+      "file": "impuls_p012_split_brochure.pdf",
+      "url": "https://ask.chadgpt.ru/api/files/e3c0f98316924f3b94631b6867222b64",
+      "sha256": "67b26f438505a2f7f7310f4cc7838ac422c17358c89c149fc166099d895af732"
+    },
+    {
+      "name": "Импульс Квант-003 (integrated)",
+      "file": "impuls_p003_integrated_brochure.pdf",
+      "url": "https://ask.chadgpt.ru/api/files/da6a802321424ff4803bfb287605b56e",
+      "sha256": "87a3eb0d29472b706b3965f2d31df0f29c16edb69429b136c45c38861899e236"
+    }
+  ]
+}

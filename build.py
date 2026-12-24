@@ -61,6 +61,8 @@ def main():
             out.append(mrec['lead'] + mrec['open'] + content + mrec['close'])
 
     html = ''.join(out)
+    from kvant_brochures import prepare_kvant_brochures
+    html = prepare_kvant_brochures(html, ROOT)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     sha = hashlib.sha256(html.encode('utf-8')).hexdigest()
