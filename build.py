@@ -39,6 +39,7 @@ def main():
     from site_corrections import fix_part
     from technical_text import normalize_technical_text
     from calculator_validation import validate_part
+    from psychrometric_corrections import correct_psychrometrics
     ph_re = re.compile(r'%%ASSET_(\d{3})%%')
     out = []
     for mrec in manifest['parts']:
@@ -46,6 +47,7 @@ def main():
         with open(path, encoding='utf-8') as f:
             content = f.read()
         content = validate_part(mrec['name'], normalize_technical_text(fix_part(mrec['name'], content)))
+        content = correct_psychrometrics(mrec['name'], content)
         missing = set(int(m.group(1)) for m in ph_re.finditer(content)) - set(asset_uri)
         if missing:
             sys.exit(f'{mrec["name"]}: неизвестные ассеты {sorted(missing)}')
