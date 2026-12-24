@@ -1,0 +1,428 @@
+<!-- ================= ОПРОСНЫЙ ЛИСТ ================= -->
+<section class="site-page" id="page-survey" hidden>
+  <h1 class="page-title">Опросный лист на прецизионные кондиционеры</h1>
+  <p class="lead">Серии: Импульс Квант (в стойку 19″) • Импульс Струна (In-row) • Импульс Фотон (малые помещения) • Импульс Бозон (большие помещения). Заполните поля онлайн и отправьте в ООО «Системотехника» — или сохраните раздел в PDF и приложите к письму. Лист сверён с шаблоном листа подбора DX-кондиционера для ЦОД: обязательные характеристики — ГОСТ Р 58541.1…4-2019 (EN 14511), классы ЦОД — реестр ПП № 1932 / модель АНО КС, классы ИТ-оборудования — ASHRAE TC 9.9 (5-е изд., 2021), машинные залы — СП 541.1325800.2024.</p>
+
+  <div id="lockBanner" style="display:none;" role="alert">🔒 Поля опросного листа заблокированы. Чтобы редактировать: ⚙ Панель → «🔓 Разблокировать». Блокировка действует для текущей сессии; постоянная — только если в панели включена настройка «Блокировать при каждом открытии». <button type="button" class="btn btn-outline" style="padding:4px 12px;font-size:12px;margin-left:6px;" onclick="document.getElementById('adminBtn').click()">⚙ Открыть панель</button></div>
+
+  <div class="requisites">
+    <span><b id="orgName">ООО «Системотехника»</b></span>
+    <span data-req="addr">125239, г. Москва, ул. Коптевская, д. 73, стр. 1</span>
+    <span>Тел.: <a href="tel:+74952550339" data-req="tel">+7 (495) 255-03-39</a></span>
+    <span>E-mail: <a href="mailto:info@sstmk.ru" data-req="mail">info@sstmk.ru</a></span>
+    <span><a href="https://sstmk.ru" data-req="site">www.sstmk.ru</a></span>
+  </div>
+
+  <div class="section" id="sec-1">
+    <h2>1. Проект, объект и заказчик</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Название проекта</label><input type="text"></div>
+      <div class="field"><label>Шифр проекта / объекта</label><input type="text"></div>
+      <div class="field"><label>№ опросного листа / ревизия</label><input type="text" placeholder="ОЛ-01 rev.1"></div>
+      <div class="field"><label>Заказчик (компания)</label><input type="text"></div>
+      <div class="field"><label>Генпроектировщик / интегратор</label><input type="text"></div>
+      <div class="field"><label>Монтажная организация (если назначена)</label><input type="text"></div>
+      <div class="field wide"><label>Город, адрес площадки</label><input type="text"></div>
+      <div class="field"><label>Дата заполнения</label><input type="date"></div>
+      <div class="field"><label>Класс ЦОД (реестр ПП № 1932 / модель АНО КС)</label>
+        <select>
+          <option>Класс A</option>
+          <option>Класс B</option>
+          <option>Класс C</option>
+          <option>Класс D</option>
+          <option selected>Не классифицирован</option>
+        </select>
+      </div>
+      <div class="field"><label>Класс ИТ-оборудования (ASHRAE TC 9.9)</label>
+        <select>
+          <option>A1</option>
+          <option selected>A2</option>
+          <option>A3</option>
+          <option>A4</option>
+          <option>H1 (высокоплотное)</option>
+          <option>Не определён</option>
+        </select>
+      </div>
+      <div class="field"><label>Требования КИИ / Банка России (если применимо)</label><input type="text" placeholder="например, 683-П, категория К1"></div>
+      <div class="field"><label>Контактное лицо (ФИО)</label><input type="text"></div>
+      <div class="field"><label>E-mail</label><input type="email"></div>
+      <div class="field"><label>Телефон</label><input type="tel"></div>
+      <div class="field"><label>Желаемая дата поставки</label><input type="date"></div>
+      <div class="field"><label>Стадия проекта</label>
+        <select>
+          <option>Идея / ТЭО</option>
+          <option selected>Проектирование (П/Р)</option>
+          <option>Рабочая документация</option>
+          <option>Тендер / закупка</option>
+          <option>Строительство / монтаж</option>
+          <option>Реконструкция действующего ЦОД</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-2">
+    <h2>2. Охлаждаемое помещение</h2>
+    <div class="sub">2.1. Характеристики</div>
+    <div class="grid grid-4">
+      <div class="field"><label>Назначение</label>
+        <select>
+          <option>Серверная / машинный зал ЦОД</option>
+          <option>Помещение ИБП</option>
+          <option>Аккумуляторная</option>
+          <option>Базовая станция связи</option>
+          <option>Помещение промышленного оборудования</option>
+          <option>Лаборатория / медоборудование</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="field"><label>Площадь, м²</label><input type="number" min="0"></div>
+      <div class="field"><label>Высота до потолка, м</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Высота фальшпола, мм (если есть)</label><input type="number" min="0"></div>
+      <div class="field"><label>Тип фальшпола</label>
+        <select>
+          <option>Нет</option>
+          <option>Сборный, с плитами</option>
+          <option>Бетонная подготовка с приямками</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="field"><label>Подшивной потолок</label>
+        <select><option>Есть</option><option>Нет</option></select>
+      </div>
+      <div class="field"><label>Категория надёжности ЦОД</label>
+        <select>
+          <option>Tier I / TIA-942 T1</option>
+          <option>Tier II / T2</option>
+          <option>Tier III / T3</option>
+          <option>Tier IV / T4</option>
+          <option>Не классифицировано</option>
+        </select>
+      </div>
+      <div class="field"><label>Класс пожарной опасности / огнестойкость</label><input type="text"></div>
+    </div>
+
+    <div class="sub">2.2. Тепловая нагрузка</div>
+    <div class="grid grid-4">
+      <div class="field"><label>Нагрузка IT-оборудования, кВт (текущая)</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Нагрузка IT-оборудования, кВт (проектная)</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Нагрузка освещения, кВт</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Прочая нагрузка (ИБП, потери щитов), кВт</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Коэффициент одновременности</label><input type="number" step="0.05" min="0" max="1" placeholder="0.7–1.0"></div>
+      <div class="field"><label>Тепловые потери через ограждения, кВт</label><input type="number" step="0.1" min="0" placeholder="если известны"></div>
+      <div class="field"><label>Теплопритоки от людей, чел.</label><input type="number" min="0" placeholder="количество человек"></div>
+      <div class="field"><label>Итого расчётная тепловая нагрузка, кВт</label><input type="number" step="0.1" min="0"></div>
+    </div>
+
+    <p class="hint">СП 541.1325800.2024: отвод теплоты от каждого серверного шкафа задаётся в ТЗ; относительная влажность машинного зала — 20–80 % RH на весь заданный диапазон температур. Совмещение технологических зон допускается только для ЦОД менее 250 кВт ИТ-нагрузки.</p>
+
+    <div class="sub">2.3. Размещение оборудования</div>
+    <div class="checks">
+      <label><input type="checkbox"> Ряды стоек (горячий/холодный коридор)</label>
+      <label><input type="checkbox"> Свободная расстановка</label>
+      <label><input type="checkbox"> Возможна установка в ряду стоек (In-row)</label>
+      <label><input type="checkbox"> Только пристенная установка</label>
+      <label><input type="checkbox"> Установка над фальшполом</label>
+      <label><input type="checkbox"> Подводка под пол (downflow)</label>
+      <label><input type="checkbox"> Ограничена высота (указать ниже)</label>
+      <label><input type="checkbox"> Ограничен проход (указать ниже)</label>
+    </div>
+    <div class="field wide" style="margin-top:8px;"><label>Особые условия размещения (габариты проёмов, лифт, несущие конструкции)</label><textarea rows="2"></textarea></div>
+
+    <div class="sub">2.4. Пожаротушение и аварийные режимы</div>
+    <div class="checks">
+      <label><input type="checkbox"> Газовое АУПТ</label>
+      <label><input type="checkbox"> Тонкораспылённая вода</label>
+      <label><input type="checkbox"> Гипоксическая атмосфера</label>
+      <label><input type="checkbox"> Не отключать кондиционирование при газовом тушении (полная рециркуляция — допускается по СП 541)</label>
+      <label><input type="checkbox"> Останов всех блоков по пожарной тревоге (поддерживается групповым управлением)</label>
+    </div>
+  </div>
+
+  <div class="section" id="sec-3">
+    <h2>3. Климат и условия эксплуатации</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Расчётная t° снаружи (лето), °C</label><input type="number" step="0.1"></div>
+      <div class="field"><label>Расчётная влажность снаружи (лето), % RH</label><input type="number" min="0" max="100"></div>
+      <div class="field"><label>Расчётная t° снаружи (зима), °C</label><input type="number" step="0.1"></div>
+      <div class="field"><label>Климатическая зона (СП 131.13330)</label><input type="text" placeholder="например, 1В, t нар = −31 °C"></div>
+      <div class="field"><label>Высота площадки над у.м., м</label><input type="number" min="0"></div>
+      <div class="field"><label>Запылённость воздуха</label>
+        <select><option>Низкая</option><option>Средняя</option><option>Высокая (фильтры повышенного класса)</option></select>
+      </div>
+      <div class="field"><label>Коррозионная среда</label>
+        <select><option>Нет</option><option>Умеренная</option><option>Да (нужно антикоррозионное покрытие теплообменников)</option></select>
+      </div>
+      <div class="field"><label>Сейсмичность площадки</label><input type="text" placeholder="например, 7 баллов"></div>
+    </div>
+
+    <div class="sub">3.8. Зимняя работа (низкие температуры)</div>
+    <div class="checks">
+      <label><input type="checkbox"> Работа до −30 °C</label>
+      <label><input type="checkbox"> Работа до −45 °C (арктический зимний комплект)</label>
+      <label><input type="checkbox"> Требуется подтверждение по факту (сертификаты/испытания)</label>
+      <label><input type="checkbox"> Круглогодичная работа 24/7/365</label>
+      <label><input type="checkbox"> Другое: <input type="text" style="border:1px solid var(--line); border-radius:4px; padding:2px 6px; width:160px;"></label>
+    </div>
+  </div>
+
+  <div class="section" id="sec-4">
+    <h2>4. Требования к микроклимату</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Рабочая t° внутри, °C</label><input type="number" step="0.1" placeholder="например, 24"></div>
+      <div class="field"><label>Допуск по t°, ± °C</label><input type="number" step="0.1" placeholder="например, 1"></div>
+      <div class="field"><label>Влажность внутри, % RH</label><input type="number" min="0" max="100" placeholder="например, 50"></div>
+      <div class="field"><label>Допуск по влажности, ± % RH</label><input type="number" min="0" max="100" placeholder="например, 5"></div>
+      <div class="field"><label>Класс фильтрации</label>
+        <select>
+          <option>G4</option><option>M5</option><option>F7</option>
+          <option>G4 + F7 (двухступенчатая, СП 541)</option>
+          <option>H13 (медицина/лаборатории)</option>
+          <option>Не определён</option>
+        </select>
+      </div>
+      <div class="field"><label>Шум в помещении, дБ(А), не более</label><input type="number" step="0.1"></div>
+      <div class="field"><label>Шум наружного блока, дБ(А), не более</label><input type="number" step="0.1"></div>
+      <div class="field"><label>Норматив (ТЗ / ГОСТ / отрасл. стандарт)</label><input type="text" placeholder="например, ASHRAE TC9.9 / ГОСТ Р 58878-2020"></div>
+    </div>
+    <p class="hint">Справочно (ASHRAE TC 9.9, 5-е изд., 2021): рекомендуемые условия на входе в ИТ — 18–27 °C, RH ≤ 60 %, точка росы −9…+15 °C; допустимые диапазоны — по классу ИТ-оборудования (см. раздел 1), при высоте свыше 900 м — дерейт. Влажность машинного зала по СП 541.1325800.2024 — 20–80 % RH. Шум на рабочих местах — ГОСТ 12.1.003-83 (поправка 5 дБ); акустические измерения оборудования — ГОСТ Р 58300-2018, характеристики — ГОСТ Р 58536.1-2019.</p>
+  </div>
+
+  <div class="section" id="sec-5">
+    <h2>5. Холодопроизводительность и резервирование</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Требуемая полная мощность, кВт</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Требуемая явная мощность, кВт</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Требуемый SHR</label><input type="number" step="0.01" min="0" max="1" placeholder="например, 0.9"></div>
+      <div class="field"><label>Расчётный расход воздуха, м³/ч</label><input type="number" min="0" placeholder="если известен; V ≈ Qявн × 2982 / Δt"></div>
+      <div class="field"><label>Схема резервирования</label>
+        <select>
+          <option>N (без резерва)</option>
+          <option selected>N+1</option>
+          <option>N+2</option>
+          <option>2N</option>
+          <option>2(N+1)</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="field"><label>Всего блоков, шт (с резервом)</label><input type="number" min="1"></div>
+      <div class="field"><label>Одновременно работающих, шт</label><input type="number" min="1"></div>
+      <div class="field"><label>Режим блока</label>
+        <select>
+          <option>Только охлаждение</option>
+          <option selected>Стабильные температура и влажность</option>
+          <option>Комбинированно</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">Номинальные характеристики указаны при: возвратный воздух 24 °C / 50% RH ((серии Фотон и Бозон)) или 37 °C / 24% RH (серия Струна), снаружи 35 °C; для серии Квант явная холодопроизводительность 100%, условия — по запросу. При отклонении условий запрашивайте диаграммы производительности у ООО «Системотехника». Номинальные условия air-cooled DX по ГОСТ Р 58541.2-2019: наружная +35 °C, вход воздуха +27 °C (19 °C по мокрому термометру) — паспортные данные обязательны. Резервирование холодоснабжения задаётся классом ЦОД (реестр ПП № 1932 / модель АНО КС): для класса A — N после любого отказа и непрерывное охлаждение.</p>
+  </div>
+
+  <div class="section" id="sec-6">
+    <h2>6. Выбор серии и модели</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Серия «Импульс»</label>
+        <select>
+          <option>Импульс Квант — в стойку 19″, 3.5–12.5 кВт </option>
+          <option>Импульс Струна — In-row, 12.6–63 кВт (база )</option>
+          <option>Импульс Фотон — малые помещения, 5.6–20.5 кВт (база )</option>
+          <option>Импульс Бозон — большие помещения, 27.1–120 кВт (база )</option>
+          <option>Подобрать по расчёту</option>
+        </select>
+      </div>
+      <div class="field"><label>Модель (индекс мощности)</label><input type="text" placeholder="Импульс Квант-012 / Струна-30 / Фотон-12 / Бозон-40"></div>
+      <div class="field"><label>Количество блоков, шт</label><input type="number" min="1"></div>
+    </div>
+
+    <div class="sub">6.4. Способ раздачи воздуха (для серий Фотон, Бозон и Квант)</div>
+    <div class="checks">
+      <label><input type="checkbox"> Верхняя (upflow)</label>
+      <label><input type="checkbox"> Верхняя фронтальная</label>
+      <label><input type="checkbox"> Нижняя (downflow, в фальшпол)</label>
+      <label><input type="checkbox"> В стойку 19″ (серия Квант / )</label>
+      <label><input type="checkbox"> In-row (серия Струна)</label>
+      <label><input type="checkbox"> Утопленный вентилятор (подпол ≥ 400 мм)</label>
+    </div>
+
+    <div class="sub">6.5. Опции внутреннего блока</div>
+    <div class="checks">
+      <label><input type="checkbox"> Электрический нагреватель</label>
+      <label><input type="checkbox"> Пароувлажнитель</label>
+      <label><input type="checkbox"> Дренажный насос</label>
+      <label><input type="checkbox"> Дренаж самотёком</label>
+      <label><input type="checkbox"> Фильтры повышенного класса</label>
+      <label><input type="checkbox"> Двухступенчатая фильтрация G4+F7 (СП 541)</label>
+      <label><input type="checkbox"> Выносные датчики t°/RH</label>
+      <label><input type="checkbox"> Датчик протечки</label>
+      <label><input type="checkbox"> Воздушный клапан</label>
+      <label><input type="checkbox"> Цвет корпуса по RAL (указать код RAL)</label>
+    </div>
+    <p class="hint">Класс фильтров: ГОСТ Р ЕН 779-2014 применяется до 01.01.2027, далее — ГОСТ Р 71490-2024 (взамен ГОСТ Р ЕН 779-2014 и ГОСТ Р 70064.1…4-2022).</p>
+  </div>
+
+  <div class="section" id="sec-7">
+    <h2>7. Электропитание и защита</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Напряжение на объекте</label>
+        <select>
+          <option>400 В / 3Ф / 50 Гц</option>
+          <option>230 В / 50 Гц</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="field"><label>Допуск по напряжению, %</label><input type="number" step="1" placeholder="например, ±10"></div>
+      <div class="field"><label>Расчётный ток (FLA) на блок, А</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Номинал вводного автомата, А</label><input type="number" min="0" placeholder="обычно 1.25–1.5 × FLA"></div>
+      <div class="field"><label>Сечение кабеля, мм²</label><input type="number" step="0.5"></div>
+      <div class="field"><label>Резервированное питание</label>
+        <select><option>Да (2 ввода / ИБП / ДГУ)</option><option>Нет</option><option>Частично (только управление)</option></select>
+      </div>
+      <div class="field"><label>Категория электроснабжения по ПУЭ</label><input type="text" placeholder="например, I категория"></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-8">
+    <h2>8. Наружные блоки и трассы</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Наружный блок (серия FA)</label><input type="text" placeholder="например, FA046APN / FA090AVN"></div>
+      <div class="field"><label>Тип наружного блока</label>
+        <select>
+          <option>Обычный (APN), индивидуальный</option>
+          <option>Централизованный (AVN)</option>
+          <option>Определить при подборе</option>
+        </select>
+      </div>
+      <div class="field"><label>Длина трасс фреона (макс.), м</label><input type="number" min="0"></div>
+      <div class="field"><label>Перепад высот внутр./нар., м</label><input type="number" step="0.1" min="0"></div>
+      <div class="field"><label>Размещение наружных блоков</label>
+        <select>
+          <option>Кровля</option>
+          <option>Фасад (кронштейны)</option>
+          <option>Технический этаж / балкон</option>
+          <option>Земля (у здания)</option>
+        </select>
+      </div>
+      <div class="field"><label>Виброизоляция / сейсмоопоры</label>
+        <select><option>Требуются</option><option>Не требуются</option></select>
+      </div>
+      <div class="field"><label>Монтаж без сварки (быстроразъём)</label>
+        <select><option>Да</option><option>Нет</option></select>
+      </div>
+      <div class="field"><label>Климатическое исполнение (ГОСТ 15150-69)</label>
+        <select><option>УХЛ1 (наружный блок)</option><option>У1</option><option>По ТЗ</option></select>
+      </div>
+      <div class="field"><label>Ограничение шума наружных блоков, дБ</label><input type="number" step="0.1"></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-9">
+    <h2>9. Управление, групповая работа, мониторинг</h2>
+    <div class="sub">9.1. Групповое управление</div>
+    <div class="grid grid-4">
+      <div class="field"><label>Групповое управление</label>
+        <select><option selected>Требуется</option><option>Не требуется</option></select>
+      </div>
+      <div class="field"><label>Блоков в группе, шт</label><input type="number" min="2" max="64" placeholder="макс. 64"></div>
+      <div class="field"><label>Схема ротации</label>
+        <select>
+          <option selected>Ротация по времени + резерв при аварии (N+1)</option>
+          <option>Ротация N+M (N в работе, M в резерве)</option>
+          <option>Только резерв при аварии</option>
+          <option>Ротация по наработке моточасов</option>
+          <option>Независимая работа</option>
+        </select>
+      </div>
+      <div class="field"><label>N — блоков в работе, шт</label><input type="number" min="1"></div>
+      <div class="field"><label>M — блоков в резерве (ожидании), шт</label><input type="number" min="0"></div>
+      <div class="field"><label>Период ротации</label>
+        <select><option>Суточная</option><option selected>Недельная</option><option>Месячная</option><option>Другая</option></select>
+      </div>
+    </div>
+    <p class="hint">Формула ротации N+M: N — блоки в активной работе, M — блоки в ожидании (резерве). Общее число блоков группы = N + M (например, 3+1 — четыре блока, из них три работают и один ждёт). Контроллер группового управления поочерёдно переводит блоки между работой и резервом (по времени или наработке), выравнивая износ; при аварии работающего блока его место занимает блок из резерва. Схема M ≥ 1 эквивалентна N+1/N+2 и т.д.; при M = N получаем 2N. По мануалам: в группе K блоков (1–64), работающих N (0–63, N ≤ K−1); есть синхронизация требований (при охлаждении блоки не переключаются в нагрев, при осушении — в увлажнение), каскадирование (автоматическое наращивание числа работающих при росте нагрузки) и останов всех блоков по пожарной тревоге. Лимит группы — 64 блока (серии Струна и Бозон — CAN; серия Фотон — групповая ротация по RS485).</p>
+    <div class="sub">9.2. Протоколы и интеграция</div>
+    <div class="checks">
+      <label><input type="checkbox"> CAN (серия Струна)</label>
+      <label><input type="checkbox"> RS485 / Modbus RTU</label>
+      <label><input type="checkbox"> Modbus TCP</label>
+      <label><input type="checkbox"> SNMP (v2c / v3)</label>
+      <label><input type="checkbox"> BACnet (IP / MS-TP)</label>
+      <label><input type="checkbox"> Сухие контакты</label>
+      <label><input type="checkbox"> Интеграция с BMS / мониторингом ДЦ</label>
+      <label><input type="checkbox"> Собственное ПО мониторинга «Импульс» / производителя</label>
+    </div>
+    <div class="field wide" style="margin-top:8px;"><label>Платформа мониторинга заказчика / контроллер BMS</label><input type="text"></div>
+  </div>
+
+  <div class="section" id="sec-10">
+    <h2>10. Монтаж, пусконаладка, сервис</h2>
+    <div class="checks">
+      <label><input type="checkbox"> Поставка оборудования</label>
+      <label><input type="checkbox"> Поставка + монтаж под ключ</label>
+      <label><input type="checkbox"> Монтаж заказчика + шеф-монтаж</label>
+      <label><input type="checkbox"> Пусконаладочные работы (ПНР)</label>
+      <label><input type="checkbox"> Заправка фреоном, проверка герметичности</label>
+      <label><input type="checkbox"> Подключение дренажа / канализации</label>
+      <label><input type="checkbox"> Подключение к мониторингу</label>
+      <label><input type="checkbox"> Обучение персонала</label>
+      <label><input type="checkbox"> Сервисный договор (ТО)</label>
+      <label><input type="checkbox"> Запас ЗИП</label>
+    </div>
+    <div class="grid" style="margin-top:12px;">
+      <div class="field"><label>Требуемый срок поставки</label><input type="text" placeholder="например, 40 недель"></div>
+      <div class="field"><label>Гарантия, лет</label><input type="number" min="0" step="1"></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-11">
+    <h2>11. Комплект поставки и документация</h2>
+    <div class="checks">
+      <label><input type="checkbox"> Габаритные/установочные чертежи — Revit (RFA) или STEP</label>
+      <label><input type="checkbox"> Протокол испытаний в климатической камере</label>
+      <label><input type="checkbox"> Подтверждение характера параметров (расчётные / экспериментальные)</label>
+      <label><input type="checkbox"> Данные по потреблению и рабочему току каждого агрегата</label>
+      <label><input type="checkbox"> Диаграммы производительности (derating)</label>
+      <label><input type="checkbox"> Карты регистров Modbus / MIB SNMP</label>
+      <label><input type="checkbox"> Руководство по эксплуатации (RU)</label>
+      <label><input type="checkbox"> Акустические расчёты</label>
+      <label><input type="checkbox"> Сертификат ТР ТС 010/2011 (машины и оборудование)</label>
+      <label><input type="checkbox"> Сертификат ТР ТС 004/2011 (низковольтное оборудование)</label>
+      <label><input type="checkbox"> Сертификат ТР ТС 020/2011 (ЭМС)</label>
+      <label><input type="checkbox"> Декларация ТР ЕАЭС 037/2016 (электронные компоненты)</label>
+      <label><input type="checkbox"> ТР ЕАЭС 048/2019 — энергоэффективность (EC-вентиляторы, если в перечне)</label>
+      <label><input type="checkbox"> ТР ТС 032/2013 — сосуды под давлением (если применимо)</label>
+      <label><input type="checkbox"> Паспорт и РЭ на русском (ГОСТ Р 58541.4-2019)</label>
+      <label><input type="checkbox"> Протокол испытаний ГОСТ Р 58541.3-2019</label>
+      <label><input type="checkbox"> Соответствие ГОСТ EN 378-1/-3-2014 (холодильный контур)</label>
+      <label><input type="checkbox"> Акустика: ГОСТ Р 58536.1-2019 / ГОСТ Р 58300-2018</label>
+      <label><input type="checkbox"> AHRI 550/590 / Eurovent (IPLV/ESEER) — для крупных тендеров</label>
+      <label><input type="checkbox"> Документация по зимним комплектам (−30 / −45 °C)</label>
+    </div>
+  </div>
+
+  <div class="section" id="sec-12">
+    <h2>12. Примечания и особые условия</h2>
+    <div class="field wide"><label>Свободные примечания</label><textarea rows="4"></textarea></div>
+  </div>
+
+  <div class="section" id="sec-sig">
+    <h2>Подписи</h2>
+    <div class="sig">
+      <div class="field"><label>Заказчик (ФИО, должность, подпись, дата)</label><input type="text"></div>
+      <div class="field"><label id="sigOrg">ООО «Системотехника» (ФИО, должность, подпись, дата)</label><input type="text"></div>
+    </div>
+    <p class="footer-note">Заполненный опросный лист — основание для технического и коммерческого предложения ООО «Системотехника» по марке «Импульс». Технические характеристики подтверждает производитель при подборе.</p>
+  </div>
+
+  <div class="section no-print" id="submit-section">
+    <h2>Отправка опросного листа</h2>
+    <p class="hint">Кнопка «Отправить» скачает файл с заполненным листом и откроет почтовый клиент на <b id="sendHint">lva@sstmk.ru</b>. Если письмо открылось пустым (так ведут себя некоторые почтовые программы с длинным текстом) — прикрепите скачанный файл или вставьте скопированный текст.</p>
+    <div class="btn-row">
+      <button id="sendBtn" type="button">Отправить на lva@sstmk.ru</button>
+      <button id="copyBtn" type="button">Скопировать текст письма</button>
+      <button id="b24Btn" type="button">📤 В Битрикс24</button>
+      <button id="pdfBtn" type="button">Сохранить в PDF</button>
+    </div>
+    <p id="sendStatus" style="font-size:12px; color:var(--muted); margin:8px 0 0;"></p>
+  </div>
+</section>
+

@@ -1,0 +1,29 @@
+
+.quiz-card{border:2px solid #1b3a5c;border-radius:12px;padding:28px;background:#f8fafc;margin:34px 0}
+.quiz-card h2{color:#1b3a5c;margin:0 0 10px}
+.quiz-start{text-align:center;padding:10px 0}
+.quiz-start p{max-width:720px;margin:8px auto;color:#33475b}
+.quiz-info{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.quiz-info span{background:#fff;border:1px solid #d6e0ec;border-radius:8px;padding:8px 14px;font-size:14px;color:#1b3a5c;font-weight:600}
+.quiz-setbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.quiz-setname{font-weight:700;color:#1b3a5c;font-size:17px}
+.quiz-score{font-size:14px;color:#33475b;background:#fff;border:1px solid #d6e0ec;border-radius:8px;padding:6px 12px;font-weight:600}
+.quiz-q{background:#fff;border:1px solid #d6e0ec;border-radius:10px;padding:18px;margin:14px 0}
+.quiz-qn{color:#1b3a5c;font-weight:700;margin-bottom:10px;font-size:15.5px}
+.quiz-opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #d6e0ec;border-radius:8px;padding:11px 14px;margin:7px 0;font-size:14.5px;cursor:pointer;color:#22314a;transition:.15s}
+.quiz-opt:hover:not(:disabled){border-color:#f5a800;background:#fffdf4}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.quiz-opt.ok{border-color:#2e9e5b;background:#eefaf2;font-weight:600}
+.quiz-opt.bad{border-color:#d64545;background:#fdeeee;font-weight:600}
+.quiz-expl{margin-top:12px;padding:12px 14px;border-left:4px solid #f5a800;background:#fffbe8;border-radius:0 8px 8px 0;font-size:14px;color:#33475b;display:none}
+.quiz-expl.show{display:block}
+.quiz-expl b{color:#1b3a5c}
+.quiz-final{margin-top:20px;padding:20px;border-radius:10px;display:none;text-align:center}
+.quiz-final.show{display:block}
+.quiz-final.good{background:#eefaf2;border:1.5px solid #2e9e5b}
+.quiz-final.mid{background:#fffbe8;border:1.5px solid #f5a800}
+.quiz-final.low{background:#fdeeee;border:1.5px solid #d64545}
+.quiz-final .quiz-pct{font-size:34px;font-weight:800;color:#1b3a5c;margin:6px 0}
+.quiz-final p{margin:6px 0;color:#33475b;font-size:14.5px}
+.quiz-actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media print{.quiz-card{border:none;background:#fff}}

@@ -1,0 +1,598 @@
+<!-- ================= ИНЖЕНЕРИЯ ================= -->
+<section class="site-page" id="page-eng" hidden>
+  <h1 class="page-title">Инженерия</h1>
+  <p class="lead">Полный инженерный пакет ОВИК: психрометрия и воздух, фреоновые трассы R410A, гидравлика чиллеров и водяных контуров (ЦВУ), насосы и расширительные баки, Kvs, фрикулинг и PUE, теплопритоки и дренаж — 25 калькуляторов. Всё считается в браузере без отправки данных.</p>
+
+  <div class="section">
+    <h2>1. Расход воздуха</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Способ расчёта</label>
+        <select id="engAirMode">
+          <option value="q" selected>По явному теплу и Δt</option>
+          <option value="n">По кратности воздухообмена</option>
+        </select>
+      </div>
+      <div class="field" id="engAirQ1"><label>Явное тепловыделение, кВт</label><input type="number" id="engAirQ" step="0.1" min="0" value="10"></div>
+      <div class="field" id="engAirQ2"><label>Рабочий перепад Δt, K</label><input type="number" id="engAirDt" step="0.5" min="1" value="10"></div>
+      <div class="field" id="engAirV1" style="display:none;"><label>Объём помещения, м³</label><input type="number" id="engAirV" step="1" min="0" value="100"></div>
+      <div class="field" id="engAirV2" style="display:none;"><label>Кратность, 1/ч</label><input type="number" id="engAirN" step="1" min="1" value="6"></div>
+      <div class="field"><label>Запас на утечки, %</label><input type="number" id="engAirLoss" step="1" min="0" value="0"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engAirGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engAirOut" style="font-size:14px;"></p>
+    <p class="hint">Формулы: L = Q<sub>явн</sub> × 3600 / (ρ × c<sub>p</sub> × Δt) ≈ Q<sub>явн</sub> × 2982 / Δt, м³/ч (ρ·c<sub>p</sub> ≈ 1,206 кДж/(м³·К) для воздуха ~22 °C); L = n × V, где n — кратность 1/ч, V — объём помещения. Для серверных типовая кратность 5–8 1/ч; итог — оценочный, сеть воздуховодов и располагаемый напор уточняются проектом.</p>
+  </div>
+
+  <div class="section">
+    <h2>2. Относительная ↔ абсолютная влажность</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Температура воздуха, °C</label><input type="number" id="engHumT" step="0.1" value="24"></div>
+      <div class="field"><label>Относительная влажность, % RH</label><input type="number" id="engHumRh" step="1" min="0" max="100" value="50"></div>
+      <div class="field"><label>Абсолютная влажность, г/м³</label><input type="number" id="engHumAbs" step="0.1" min="0" placeholder="заполните для обратного расчёта"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-yellow" id="engHumRhGo" type="button">RH → абсолютная</button>
+      <button class="btn btn-outline" id="engHumAbsGo" type="button">Абсолютная → RH</button>
+    </div>
+    <p class="hint" id="engHumOut" style="font-size:14px;"></p>
+    <p class="hint">Формула Магнуса (Alduchov–Eskridge): e<sub>s</sub>(t) = 6,112 × e<sup>17,62t/(243,12+t)</sup> гПа; ρ<sub>sat</sub> = 216,7 × e<sub>s</sub> / (t + 273,15), г/м³; RH = ρ<sub>v</sub> / ρ<sub>sat</sub> × 100%. Точность ±0,3% RH в диапазоне −20…+50 °C — достаточна для инженерных оценок; для актов испытаний используйте поверенные приборы.</p>
+  </div>
+
+  <div class="section">
+    <h2>3. Точка росы</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Температура воздуха, °C</label><input type="number" id="engDewT" step="0.1" value="24"></div>
+      <div class="field"><label>Относительная влажность, % RH</label><input type="number" id="engDewRh" step="1" min="0" max="100" value="50"></div>
+      <div class="field"><label>… или абсолютная влажность, г/м³</label><input type="number" id="engDewAbs" step="0.1" min="0" placeholder="перекрывает RH"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engDewGo" type="button">Рассчитать точку росы</button></div>
+    <p class="hint" id="engDewOut" style="font-size:14px;"></p>
+    <p class="hint">Абсолютная влажность (г/м³) зависит от объёма, поэтому она пересчитывается в парциальное давление пара при текущей температуре: p<sub>v</sub> = ρ·(273,15 + t)/216,7 гПа; точка росы — из p<sub>v</sub> по обратной формуле Магнуса. Проверка конденсации: если температура холодной поверхности (пол, трубы, обвязка) ниже точки росы — выпадет конденсат. Ориентир: при 24 °C / 50% RH точка росы ≈ 12,8 °C.</p>
+  </div>
+
+  <div class="section">
+    <h2>4. Перегрев и переохлаждение по давлению</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Фреон</label>
+        <select id="engRefSel">
+          <option selected>R410A</option><option>R32</option><option>R407C</option><option>R404A</option><option>R507</option><option>R134a</option><option>R22</option><option>R290</option>
+        </select>
+      </div>
+      <div class="field"><label>Давление на манометре, бар</label><input type="number" id="engRefP" step="0.01"></div>
+      <div class="field"><label>Тип давления</label>
+        <select id="engRefPMode"><option value="g" selected>Избыточное (по манометру)</option><option value="a">Абсолютное</option></select>
+      </div>
+      <div class="field"><label>t° пара на трубке (для перегрева), °C</label><input type="number" id="engRefTsup" step="0.1"></div>
+      <div class="field"><label>t° жидкостной линии (для переохл.), °C</label><input type="number" id="engRefTsub" step="0.1"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engRefGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engRefOut" style="font-size:14px;"></p>
+    <p class="hint">Перегрев = t° пара на всасе − t° насыщения при измеренном давлении (типично 5–12 K для ТРВ; для инверторных систем — по мануалу). Переохлаждение = t° насыщения − t° жидкостной линии (типично 4–10 K). Для зеотропных смесей (R407C, R404A) используется средняя температура насыщения — глайд уточняйте в данных производителя. Значения справочные, приближённые — сверяйте с PT-таблицей производителя фреона.</p>
+  </div>
+
+  <div class="section">
+    <h2>5. PT-линейка (давление — температура)</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Фреон</label>
+        <select id="engPtSel">
+          <option selected>R410A</option><option>R32</option><option>R407C</option><option>R404A</option><option>R507</option><option>R134a</option><option>R22</option><option>R290</option>
+        </select>
+      </div>
+      <div class="field"><label>Шаг таблицы, K</label><select id="engPtStep"><option>5</option><option selected>10</option></select></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPtGo" type="button">Построить таблицу</button></div>
+    <div id="engPtOut"></div>
+  </div>
+
+  <div class="section">
+    <h2>6. Скорость воздуха в сечении</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Форма сечения</label>
+        <select id="engVelShape"><option value="c" selected>Круглая</option><option value="r">Прямоугольная</option></select>
+      </div>
+      <div class="field"><label>Расход воздуха, м³/ч</label><input type="number" id="engVelQ" step="10" min="0" value="2000"></div>
+      <div class="field" id="engVelD1"><label>Диаметр, мм</label><input type="number" id="engVelD" step="10" min="0" value="250"></div>
+      <div class="field" id="engVelW1" style="display:none;"><label>Ширина, мм</label><input type="number" id="engVelW" step="10" min="0"></div>
+      <div class="field" id="engVelH1" style="display:none;"><label>Высота, мм</label><input type="number" id="engVelH" step="10" min="0"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engVelGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engVelOut" style="font-size:14px;"></p>
+    <p class="hint">v = L / (3600 × A). Ориентиры: магистральные воздуховоды 4–8 м/с, ответвления 2–4 м/с, жалюзийные решётки 1,5–3 м/с, вход в ФКУ/кондиционер 2,5–5 м/с. Для прямоугольных сечений даётся эквивалентный диаметр по ASHRAE: d<sub>экв</sub> = 1,3 × (W·H)<sup>0,625</sup> / (W+H)<sup>0,25</sup> — для подбора скоростей и потерь по круглым таблицам.</p>
+  </div>
+
+  <div class="section">
+    <h2>7. Мощность охлаждения по Δt и расходу</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Что найти</label>
+        <select id="engPowMode"><option value="q" selected>Мощность по расходу и Δt</option><option value="l">Расход по мощности и Δt</option></select>
+      </div>
+      <div class="field" id="engPowL1"><label>Расход воздуха, м³/ч</label><input type="number" id="engPowL" step="10" min="0" value="2000"></div>
+      <div class="field" id="engPowT1"><label>Перепад Δt (сух. термометр), K</label><input type="number" id="engPowT" step="0.5" min="0" value="10"></div>
+      <div class="field" id="engPowQ1" style="display:none;"><label>Явная мощность, кВт</label><input type="number" id="engPowQ" step="0.1" min="0"></div>
+      <div class="field"><label>t° воздуха, °C (для плотности)</label><input type="number" id="engPowTemp" step="1" value="24"></div>
+      <div class="field"><label>SHR (доля явного тепла, 0–1)</label><input type="number" id="engPowShr" step="0.01" min="0.1" max="1" value="0.9"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPowGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engPowOut" style="font-size:14px;"></p>
+    <p class="hint">Q<sub>явн</sub> = ρ × c<sub>p</sub> × L × Δt / 3600, кВт; ρ = 353 / (273,15 + t°), кг/м³; c<sub>p</sub> = 1,006 кДж/(кг·К). Полное тепло Q<sub>полн</sub> ≈ Q<sub>явн</sub> / SHR (при SHR = 1 совпадает). При 22 °C формула эквивалентна Q ≈ L × Δt / 2982 — той же, что в подборе. Значение по Δt сухого термометра — это только явная часть; скрытое тепло считается по балансу влаги.</p>
+  </div>
+
+  <div class="section">
+    <h2>8. Бак-аккумулятор холода и расход теплоносителя</h2>
+    <div class="sub">8.1. Объём бака-аккумулятора</div>
+    <div class="grid grid-4">
+      <div class="field"><label>Мощность охлаждения, кВт</label><input type="number" id="engTankQ" step="0.1" min="0" value="10"></div>
+      <div class="field"><label>Время работы на бак, мин</label><input type="number" id="engTankT" step="1" min="1" value="10"></div>
+      <div class="field"><label>Δt теплоносителя в баке, K</label><input type="number" id="engTankDt" step="0.5" min="0.5" value="3"></div>
+      <div class="field"><label>Теплоноситель</label>
+        <select id="engTankFluid">
+          <option value="4190" selected>Вода</option>
+          <option value="3796">Этиленгликоль 30%</option>
+          <option value="3675">Этиленгликоль 40%</option>
+          <option value="3863">Пропиленгликоль 30%</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engTankGo" type="button">Рассчитать объём бака</button></div>
+    <p class="hint" id="engTankOut" style="font-size:14px;"></p>
+    <div class="sub">8.2. Расход теплоносителя через теплообменник</div>
+    <div class="grid grid-4">
+      <div class="field"><label>Способ расчёта</label>
+        <select id="engFlowMode">
+          <option value="q" selected>По мощности</option>
+          <option value="air">По воздушной стороне (расход и Δt воздуха)</option>
+        </select>
+      </div>
+      <div class="field" id="engFlowQ1"><label>Тепловая мощность, кВт</label><input type="number" id="engFlowQ" step="0.1" min="0" value="10"></div>
+      <div class="field" id="engFlowA1" style="display:none;"><label>Расход воздуха, м³/ч</label><input type="number" id="engFlowAir" step="10" min="0" value="2000"></div>
+      <div class="field" id="engFlowA2" style="display:none;"><label>Δt воздуха, K</label><input type="number" id="engFlowAirDt" step="0.5" min="0" value="10"></div>
+      <div class="field"><label>Δt теплоносителя, K</label><input type="number" id="engFlowDt" step="0.5" min="0.5" value="5"></div>
+      <div class="field"><label>Теплоноситель</label>
+        <select id="engFlowFluid">
+          <option value="4190" selected>Вода</option>
+          <option value="3796">Этиленгликоль 30%</option>
+          <option value="3675">Этиленгликоль 40%</option>
+          <option value="3863">Пропиленгликоль 30%</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engFlowGo" type="button">Рассчитать расход</button></div>
+    <p class="hint" id="engFlowOut" style="font-size:14px;"></p>
+    <p class="hint">Формулы: V = Q × t × 60 / (C<sub>об</sub> × Δt), л; G = Q × 3600 / (C<sub>об</sub> × Δt), м³/ч; C<sub>об</sub> = ρ × c<sub>p</sub>: вода 4190, ЭГ 30% ≈ 3796, ЭГ 40% ≈ 3675, ПГ 30% ≈ 3863 кДж/(м³·К). Расход по воздушной стороне: Q = L<sub>в</sub> × ρ<sub>в</sub> × c<sub>p,в</sub> × Δt<sub>в</sub> / 3600 (ρ при 24 °C ≈ 1,19 кг/м³). Бак подбирают с запасом ≥ 10–20%, рабочий Δt бака 2–4 K; свойства теплоносителя при рабочих температурах уточняются по паспорту.</p>
+  </div>
+
+  <div class="section">
+    <h2>9. Эффективность адиабатического охлаждения</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Расход воздуха, м³/ч</label><input type="number" id="engAdQ" step="10" min="0" value="10000"></div>
+      <div class="field"><label>t° входа (сух. терм.), °C</label><input type="number" id="engAdT1" step="0.1" value="30"></div>
+      <div class="field"><label>RH входа, %</label><input type="number" id="engAdRh1" step="1" min="0" max="100" value="30"></div>
+      <div class="field"><label>Барометрическое давление, кПа</label><input type="number" id="engAdP" step="0.1" value="101.3"></div>
+      <div class="field"><label>Что задано</label>
+        <select id="engAdMode">
+          <option value="eff" selected>Эффективность η</option>
+          <option value="t2">Выходная t° (измеренная)</option>
+        </select>
+      </div>
+      <div class="field" id="engAdEff1"><label>Эффективность насадки, %</label><input type="number" id="engAdEff" step="1" min="0" max="100" value="90"></div>
+      <div class="field" id="engAdT21" style="display:none;"><label>t° выхода (сух. терм.), °C</label><input type="number" id="engAdT2" step="0.1"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engAdGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engAdOut" style="font-size:14px;"></p>
+    <p class="hint">η = (t1 − t2) / (t1 − t<sub>мокр</sub>) × 100%. Типовые значения: сотовые (целлюлозные) насадки 85–95%, форсуночные камеры орошения 60–90%, нетканые панели 50–75%. Адиабатный процесс ≈ постоянная энтальпия: явное тепло переходит в скрытое — t° падает, RH растёт, полное теплосодержание не меняется. Расход воды на испарение: G<sub>в</sub> = ρ × L × (w2 − w1) / 1000, л/ч. Выходные параметры считаются по энтальпии h2 ≈ h1 и t2.</p>
+  </div>
+
+  <div class="section">
+    <h2>10. Токи и потребление кондиционера</h2>
+    <p class="hint" style="margin:0 0 12px;">Введите токи из паспортных данных или шильдика. Пусковой ток нужен для компрессора и конденсаторного блока; у остальных — рабочий и максимальный. Итог: рабочий, максимальный и пусковой токи суммируются автоматически, мощность пересчитывается в кВт.</p>
+    <div class="imp-net">
+      <label>Сеть
+        <select id="impPhase">
+          <option value="3" selected>3 фазы, 400 В</option>
+          <option value="1">1 фаза, 230 В</option>
+        </select>
+      </label>
+      <label>cos φ <input type="number" id="impCos" step="0.01" min="0.1" max="1" value="0.9" style="width:80px;"></label>
+    </div>
+
+    <div class="imp-comp">
+      <div class="imp-comp-head"><b>Компрессор(ы)</b><button class="imp-add" type="button" data-target="impRowsCompressor" data-start="1" data-name="Компрессор">+ добавить компрессор</button></div>
+      <div class="imp-chead"><span>Наименование</span><span>Рабочий, А</span><span>Пусковой, А</span><span>Максимальный, А</span><span></span></div>
+      <div id="impRowsCompressor"></div>
+    </div>
+
+    <div class="imp-comp">
+      <div class="imp-comp-head"><b>Вентиляторы (испаритель / внутренний блок)</b><button class="imp-add" type="button" data-target="impRowsFans" data-start="0" data-name="Вентилятор">+ добавить вентилятор</button></div>
+      <div class="imp-chead"><span>Наименование</span><span>Рабочий, А</span><span>Пусковой, А</span><span>Максимальный, А</span><span></span></div>
+      <div id="impRowsFans"></div>
+    </div>
+
+    <div class="imp-comp">
+      <div class="imp-comp-head"><b>Конденсаторный блок (наружный)</b><button class="imp-add" type="button" data-target="impRowsCondenser" data-start="1" data-name="Конденсаторный блок">+ добавить блок</button></div>
+      <div class="imp-chead"><span>Наименование</span><span>Рабочий, А</span><span>Пусковой, А</span><span>Максимальный, А</span><span></span></div>
+      <div id="impRowsCondenser"></div>
+      <p class="hint" style="margin:4px 0 0;">Пусковой ток конденсаторного блока обычно включает компрессор(ы) и вентиляторы выносного блока.</p>
+    </div>
+
+    <div class="imp-comp">
+      <div class="imp-comp-head"><b>Автоматика (контроллер, клапаны, приводы)</b></div>
+      <div class="imp-chead"><span>Наименование</span><span>Рабочий, А</span><span>Пусковой, А</span><span>Максимальный, А</span><span></span></div>
+      <div id="impRowsAuto"></div>
+    </div>
+
+    <div class="imp-comp">
+      <div class="imp-comp-head"><b>Пароувлажнитель</b></div>
+      <div class="imp-chead"><span>Наименование</span><span>Рабочий, А</span><span>Пусковой, А</span><span>Максимальный, А</span><span></span></div>
+      <div id="impRowsHumid"></div>
+    </div>
+
+    <div class="imp-mode">
+      <b>Формула пускового тока</b>
+      <label><input type="radio" name="imp-startmode" value="run" checked> Пусковые токи (компрессор, конденсаторный блок) + <i>рабочие</i> токи остальных компонентов</label>
+      <label><input type="radio" name="imp-startmode" value="max"> Пусковые токи (компрессор, конденсаторный блок) + <i>максимальные</i> токи остальных компонентов</label>
+      <label><input type="radio" name="imp-startmode" value="only"> Только сумма пусковых токов</label>
+    </div>
+
+    <div class="imp-tiles">
+      <div class="imp-tile imp-dark"><div class="imp-cap">Рабочий ток</div><div class="imp-val" id="impTRun">0,0 <small>А</small></div><div class="imp-extra" id="impTRunP">≈ 0,00 кВт</div></div>
+      <div class="imp-tile"><div class="imp-cap">Максимальный ток</div><div class="imp-val" id="impTMax">0,0 <small>А</small></div><div class="imp-extra">≈ <span id="impTMaxP">0,00</span> кВт · <span id="impTBreaker">автомат: —</span></div></div>
+      <div class="imp-tile imp-hot"><div class="imp-cap">Пусковой ток</div><div class="imp-val" id="impTStart">0,0 <small>А</small></div><div class="imp-extra">для проверки характеристики расцепителя (C/D)</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>11. Холодопроизводительность: явная, полная, чистая</h2>
+    <p class="hint" style="margin:0 0 12px;">Чистая (net) = явная (sensible) − потребление внутренних потребителей (вентиляторы, автоматика, пароувлажнитель) — именно они рассеивают тепло в поток воздуха. Компрессор и наружный конденсаторный блок не вычитаются: их энергия уходит наружу с конденсаторным теплом. EER = полная холодопроизводительность / полное потребление блока.</p>
+    <div class="grid grid-4">
+      <div class="field"><label>Единицы ввода</label>
+        <select id="impQUnits"><option value="kw" selected>кВт</option><option value="btu">BTU/h</option><option value="kcal">ккал/ч</option></select>
+      </div>
+      <div class="field"><label>Явная холодопроизводительность (sensible)</label><input type="number" id="impQSens" step="0.1" min="0"></div>
+      <div class="field"><label>Полная холодопроизводительность (total)</label><input type="number" id="impQFull" step="0.1" min="0"></div>
+      <div class="field"><label>Потребление внутренних потребителей, кВт<button class="imp-mini" type="button" id="impBtnInner">← из токов</button></label><input type="number" id="impQPower" step="0.01" min="0"></div>
+    </div>
+    <div class="grid grid-4" style="margin-top:10px;">
+      <div class="field"><label>Полное потребление (для EER), кВт<button class="imp-mini" type="button" id="impBtnFull">← из токов</button></label><input type="number" id="impQPowerFull" step="0.01" min="0"></div>
+    </div>
+    <div class="imp-err" id="impQErr">Проверьте данные: явная не может превышать полную, а чистая — быть отрицательной.</div>
+    <div class="imp-tiles">
+      <div class="imp-tile"><div class="imp-cap">Явная (sensible)</div><div class="imp-val" id="impRSens">—</div><div class="imp-extra" id="impRSens2"></div></div>
+      <div class="imp-tile"><div class="imp-cap">Полная (total)</div><div class="imp-val" id="impRFull">—</div><div class="imp-extra" id="impRFull2"></div></div>
+      <div class="imp-tile imp-dark"><div class="imp-cap">Чистая (net) = явная − потребление</div><div class="imp-val" id="impRNet">—</div><div class="imp-extra" id="impRNet2"></div></div>
+      <div class="imp-tile"><div class="imp-cap">Скрытая (latent) = полная − явная</div><div class="imp-val" id="impRLat">—</div><div class="imp-extra" id="impRLat2"></div></div>
+      <div class="imp-tile"><div class="imp-cap">Доля явной теплоты (SHR)</div><div class="imp-val" id="impRShr">—</div><div class="imp-extra">SHR = явная / полная</div></div>
+      <div class="imp-tile"><div class="imp-cap">Холодильный коэффициент (EER)</div><div class="imp-val" id="impREer">—</div><div class="imp-extra" id="impREer2">полная / полное потребление</div></div>
+    </div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button class="btn btn-yellow" id="impBtnTxt" type="button">⬇ Сохранить расчёт в TXT</button>
+      <button class="btn btn-outline" id="impBtnPdf" type="button">🖨 Сохранить расчёт в PDF</button>
+    </div>
+    <p class="hint">TXT скачивается файлом. PDF — через окно печати браузера: в принтере выберите «Сохранить как PDF».</p>
+  </div>
+
+  <div class="section">
+    <h2>12. Скрытая холодопроизводительность по t° и влажности</h2>
+    <p class="hint" style="margin:0 0 12px;">Задайте состояния воздуха на входе и выходе блока: скрытая (latent) часть считается по разности влагосодержаний — полное тепло по энтальпии минус явная часть. Если влажность на выходе выше входа — идёт увлажнение, а не осушение. Также считается конденсат.</p>
+    <div class="grid grid-4">
+      <div class="field"><label>Расход воздуха, м³/ч</label><input type="number" id="impLatL" step="10" min="0" value="5000"></div>
+      <div class="field"><label>t° входа, °C</label><input type="number" id="impLatT1" step="0.1" value="28"></div>
+      <div class="field"><label>RH входа, %</label><input type="number" id="impLatRh1" step="1" min="0" max="100" value="50"></div>
+      <div class="field" id="impLatT2F"><label>t° выхода, °C</label><input type="number" id="impLatT2" step="0.1" value="15"></div>
+      <div class="field" id="impLatRh2F"><label>RH выхода, %</label><input type="number" id="impLatRh2" step="1" min="0" max="100" value="90"></div>
+      <div class="field"><label>Барометрическое давление, кПа</label><input type="number" id="impLatP" step="0.1" value="101.3"></div>
+      <div class="field" style="grid-column:1/-1;"><label>Режим расчёта</label>
+        <select id="impLatMode" style="max-width:420px;">
+          <option value="io">Выход задан (t° / RH выхода)</option>
+          <option value="coil">По поверхности теплообменника (t° поверхности, площадь F, K)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-4" id="impLatCoil" style="display:none;margin-top:10px;">
+      <div class="field"><label>t° поверхности теплообменника, °C</label><input type="number" id="impLatTp" step="0.1" value="7"></div>
+      <div class="field"><label>Площадь поверхности F, м²</label><input type="number" id="impLatF" step="0.1" min="0" value="10"></div>
+      <div class="field"><label>Коэффициент теплопередачи K, Вт/(м²·К)</label><input type="number" id="impLatK" step="1" min="0" value="40"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="impLatGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="impLatOut" style="font-size:14px;"></p>
+    <p class="hint">Формулы: влагосодержание w = 622·p<sub>v</sub>/(P − p<sub>v</sub>), г/кг, где p<sub>v</sub> = RH/100 × 6,112·e<sup>17,62t/(243,12+t)</sup> гПа; энтальпия h = 1,006·t + w·(2501 + 1,805·t)/1000, кДж/кг; Q<sub>полн</sub> = ρ·L·(h1 − h2)/3600; Q<sub>явн</sub> = ρ·c<sub>p</sub>·L·(t1 − t2)/3600; Q<sub>скр</sub> = Q<sub>полн</sub> − Q<sub>явн</sub>. Конденсат: G = ρ·L·(w1 − w2)/1000, л/ч. Плотность ρ = 353/(273,15 + t<sub>ср</sub>). Расчёт оценочный — сверяйте с i-d диаграммой для точных процессов. В режиме «по поверхности теплообменника»: тепловой КПД E = 1 − exp(−NTU), NTU = K·F/(G·c_p); если t° поверхности выше точки росы — сухое охлаждение (скрытая = 0); если ниже — воздух приближается к состоянию насыщения у поверхности (t_p, φ = 100%) по энтальпии и влагосодержанию (аналогия Льюиса).</p>
+  </div>
+
+  <div class="section">
+    <h2>13. Теплообменник воздух–жидкость (этиленгликоль)</h2>
+    <p class="hint" style="margin:0 0 12px;">Определяет, какой температуры нужна жидкость и какой её расход, чтобы охладить воздух до целевой t°. Геометрия задаётся: габариты фронтальной части (алюминиевые ламели), ряды трубок, шаг ламелей и трубок, диаметр трубки. Расход жидкости определяется из принятого нагрева Δt. Расчёт оценочный (ε-NTU, аналогия Льюиса); K — эмпирическая функция скорости во фронте, при необходимости задайте вручную.</p>
+    <div class="grid grid-4">
+      <div class="field"><label>Расход воздуха, м³/ч</label><input type="number" id="engHxL" step="10" min="0" value="5000"></div>
+      <div class="field"><label>t° входа воздуха, °C</label><input type="number" id="engHxT1" step="0.1" value="28"></div>
+      <div class="field"><label>RH входа, %</label><input type="number" id="engHxRh1" step="1" min="0" max="100" value="50"></div>
+      <div class="field"><label>Целевая t° выхода воздуха, °C</label><input type="number" id="engHxT2" step="0.1" value="15"></div>
+      <div class="field"><label>Этиленгликоль, %</label>
+        <select id="engHxConc">
+          <option value="0">0 (вода)</option>
+          <option value="20">20 %</option>
+          <option value="30" selected>30 %</option>
+          <option value="35">35 %</option>
+          <option value="40">40 %</option>
+          <option value="50">50 %</option>
+          <option value="60">60 %</option>
+        </select>
+      </div>
+      <div class="field"><label>Нагрев жидкости Δt, К</label><input type="number" id="engHxDtL" step="0.5" min="0.5" value="5"></div>
+      <div class="field"><label>Ширина фронта, мм</label><input type="number" id="engHxW" step="10" min="0" value="1000"></div>
+      <div class="field"><label>Высота фронта, мм</label><input type="number" id="engHxH" step="10" min="0" value="630"></div>
+      <div class="field"><label>Рядов трубок</label><input type="number" id="engHxRows" step="1" min="1" value="4"></div>
+      <div class="field"><label>Шаг ламелей, мм</label><input type="number" id="engHxSf" step="0.1" min="0.5" value="2.5"></div>
+      <div class="field"><label>Диаметр трубки, мм</label><input type="number" id="engHxDm" step="0.5" min="2" value="10"></div>
+      <div class="field"><label>Шаг трубок, мм</label><input type="number" id="engHxSt" step="0.5" min="5" value="25"></div>
+      <div class="field"><label>Ходов жидкости (passes)</label><input type="number" id="engHxPa" step="1" min="1" value="2"></div>
+      <div class="field"><label>K, Вт/(м²·К) (0 = авто)</label><input type="number" id="engHxK" step="1" min="0" value="0"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engHxGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engHxOut" style="font-size:14px;"></p>
+    <p class="hint">Формулы: площадь фронта A = W×H; поверхность F ≈ β·A·(глубина), β = 0,9·(2/s<sub>л</sub> + π·d/(s<sub>т</sub>·s<sub>л</sub>)) — удельная поверхность оребрения (алюминиевые ламели); NTU = K·F/(G·c<sub>p</sub>), ε = 1 − exp(−NTU); требуемая t° поверхности — обратной задачей процесса (сухая: t<sub>p</sub> = t1 − (t1 − t2)/ε; влажная — бисекцией по модели приближения к насыщению у поверхности). Средняя t° жидкости ≈ t<sub>p</sub>; вход/выход = t<sub>p</sub> ∓ Δt/2. Расход: G<sub>ж</sub> = Q<sub>полн</sub>/(c<sub>р,ж</sub>·Δt<sub>ж</sub>). Свойства растворов ЭГ (c<sub>p</sub> кДж/(кг·К), ρ кг/м³, t<sub>зам</sub> °C): 0 % — 4,19/999/0; 20 % — 3,96/1033/−9; 30 % — 3,81/1052/−16; 35 % — 3,73/1062/−21; 40 % — 3,64/1071/−28; 50 % — 3,47/1090/−37; 60 % — 3,30/1108/−47. Сопротивления: ΔP<sub>возд</sub> ≈ N·(2,2 + 6/s<sub>л</sub>)·ρ·v²/2, Па; ΔP<sub>жидк</sub> = λ·(L·n<sub>х</sub>/d<sub>i</sub>)·ρ·v²/2·1,3, где d<sub>i</sub> = d − 0,7 мм, λ = 64/Re (ламинарный) или 0,316/Re<sup>0,25</sup>; вязкость растворов ЭГ при ~10 °C (мПа·с): 0 % — 1,3; 20 % — 2,0; 30 % — 2,9; 35 % — 3,5; 40 % — 4,2; 50 % — 6,2; 60 % — 9,0.</p>
+  </div>
+
+  <div class="section">
+    <h2>14. Сопротивление воздушных фильтров</h2>
+    <p class="hint" style="margin:0 0 12px;">Начальное сопротивление и сопротивление к моменту замены по классу (G3–H14) и типу (панельный, карманный, компакт/абсолют) при заданной площади фильтрующего материала и расходе. Плюс рекомендуемая площадь под целевое сопротивление.</p>
+    <div class="grid grid-4">
+      <div class="field"><label>Расход воздуха, м³/ч</label><input type="number" id="engFltL" step="50" min="0" value="5000"></div>
+      <div class="field" id="engFltF-f"><label>Площадь фильтрующего материала, м²</label><input type="number" id="engFltF" step="0.1" min="0" value="13"></div>
+      <div class="field"><label>Класс и тип фильтра</label>
+        <select id="engFltClass">
+          <option value="g3p">G3 панельный</option>
+          <option value="g4p">G4 панельный</option>
+          <option value="g4b" selected>G4 карманный</option>
+          <option value="m5b">M5 карманный</option>
+          <option value="f6b">F6 карманный</option>
+          <option value="f7b">F7 карманный</option>
+          <option value="f8b">F8 карманный</option>
+          <option value="f9b">F9 карманный</option>
+          <option value="e10">E10 компакт</option>
+          <option value="h13">H13 компакт (абсолют)</option>
+          <option value="h14">H14 компакт (абсолют)</option>
+        </select>
+      </div>
+      <div class="field"><label>Целевое ΔP для подбора, Па</label><input type="number" id="engFltPt" step="10" min="10" value="80"></div>
+      <div class="field"><label>Режим площади</label>
+        <select id="engFltMode">
+          <option value="area" selected>Площадь задана</option>
+          <option value="size">По типоразмеру (габарит × глубина × секции)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-4" id="engFltSize" style="display:none;margin-top:10px;">
+      <div class="field"><label>Тип фильтра</label>
+        <select id="engFltType">
+          <option value="bag" selected>Карманный</option>
+          <option value="panel">Панельный</option>
+          <option value="compact">Кассетный (компакт, фольга)</option>
+          <option value="hepa">Абсолютный mini-pleat</option>
+          <option value="vcell">Клин (V-cell)</option>
+        </select>
+      </div>
+      <div class="field"><label>Габарит секции, мм (Ш×В)</label>
+        <select id="engFltDim">
+          <option value="592x592" selected>592 × 592</option>
+          <option value="592x287">592 × 287</option>
+          <option value="490x490">490 × 490</option>
+          <option value="490x245">490 × 245</option>
+          <option value="287x287">287 × 287</option>
+        </select>
+      </div>
+      <div class="field"><label>Глубина, мм</label>
+        <select id="engFltDepth">
+          <option value="360" selected>360</option>
+          <option value="500">500</option>
+          <option value="600">600</option>
+        </select>
+      </div>
+      <div class="field"><label>Число фильтров, шт</label><input type="number" id="engFltN" step="1" min="1" value="2"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engFltGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engFltOut" style="font-size:14px;"></p>
+    <p class="hint">Формулы: модель Дарси–Форхгеймера ΔP = a·q + b·q², где q = L/F — удельная нагрузка, м³/(ч·м²). Начальное сопротивление — для чистого фильтра; к моменту замены ΔP<sub>кон</sub> = k·ΔP<sub>0</sub> (G — ×3,5; M5 — ×3,0; F6–F9 — ×2,7; E10 — ×2,2; H13/H14 — ×2,0). Рекомендуемая площадь: q из уравнения при целевом ΔP, F = L/q. Коэффициенты a, b оценочные (откалиброваны по каталогам Camfil и аналогов, точность ±20–30 %) — для проекта сверяйте с паспортом конкретного фильтра.</p>
+  </div>
+
+  <div class="section">
+    <h2>15. Расчёт ПИ/ПИД-регулятора (HVAC)</h2>
+    <p class="hint" style="margin:0 0 12px;">Коэффициенты по модели объекта: усиление K (°C/%), постоянная времени T (мин), запаздывание L (мин) — напрямую или из кривой разгона (ступень Δu, установившееся ΔT, момент начала изменения t₀ и время 63 %). Методы: CHR (без перерегулирования и с 20 %), лямбда/IMC, Циглер–Никольс (при введённых Ku и Tu). Ниже — симуляция отклика на ступеньку уставки (линейная модель, без ограничения выхода).</p>
+    <div class="grid grid-4">
+      <div class="field"><label>Ввод параметров</label>
+        <select id="engPidMode">
+          <option value="model" selected>K, T, L напрямую</option>
+          <option value="curve">По кривой разгона</option>
+        </select>
+      </div>
+      <div class="field" id="engPidKF"><label>K — усиление, °C/%</label><input type="number" id="engPidK" step="0.01" value="0.3"></div>
+      <div class="field" id="engPidTF"><label>T — постоянная времени, мин</label><input type="number" id="engPidT" step="0.5" value="12"></div>
+      <div class="field" id="engPidLF"><label>Бозон — запаздывание, мин</label><input type="number" id="engPidL" step="0.1" value="1.5"></div>
+      <div class="field" id="engPidCu" style="display:none"><label>Ступень мощности Δu, %</label><input type="number" id="engPidDu" step="0.5" value="5"></div>
+      <div class="field" id="engPidCvW" style="display:none"><label>Установившееся ΔT, °C</label><input type="number" id="engPidDtV" step="0.1" value="1.5"></div>
+      <div class="field" id="engPidC0" style="display:none"><label>Начало изменения t₀, мин</label><input type="number" id="engPidT0" step="0.1" value="1.5"></div>
+      <div class="field" id="engPidC3" style="display:none"><label>Достижение 63 % t₆₃, мин</label><input type="number" id="engPidT63" step="0.5" value="13.5"></div>
+      <div class="field"><label>Тип регулятора</label>
+        <select id="engPidType">
+          <option value="pi" selected>ПИ</option>
+          <option value="pid">ПИД</option>
+        </select>
+      </div>
+      <div class="field"><label>Лямбда λ, мин (0 = 3·L)</label><input type="number" id="engPidLam" step="0.5" value="0"></div>
+      <div class="field"><label>Ku для ЦН, %/°C (0 = нет)</label><input type="number" id="engPidKu" step="0.1" value="0"></div>
+      <div class="field"><label>Tu для ЦН, мин (0 = нет)</label><input type="number" id="engPidTu" step="0.1" value="0"></div>
+      <div class="field"><label>Диапазон датчика, °C</label><input type="number" id="engPidRange" step="1" value="50"></div>
+      <div class="field"><label>Тестовая ступень уставки, °C</label><input type="number" id="engPidStep" step="0.1" value="1"></div>
+      <div class="field"><label>Длительность симуляции, мин</label><input type="number" id="engPidDur" step="5" value="60"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPidGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engPidOut" style="font-size:14px;"></p>
+    <canvas id="engPidCv" width="900" height="300" style="max-width:100%;height:auto;border:1px solid var(--line);background:#fff;"></canvas>
+    <p class="hint" id="engPidLegend"></p>
+    <p class="hint">Формулы: CHR — ПИ без перерегул.: Kp = 0,35·T/(K·L), Ti = 1,2·L; с 20 %: Kp = 0,6·T/(K·L), Ti = L; ПИД: Kp = 0,6·T/(K·L), Ti = T, Td = 0,5·L (0 %) и Kp = 1,2·T/(K·L), Ti = 2·L, Td = 0,42·L (20 %). Лямбда/IMC: Kp = T/(K·(λ+L)), Ti = T. ЦН: ПИ — Kp = 0,45·Ku, Ti = Tu/1,2; ПИД — Kp = 0,6·Ku, Ti = Tu/2, Td = Tu/8. Xp = 100/Kp. Симуляция: объект первого порядка с запаздыванием (FOPDT), дискретный шаг ≤ 0,05 мин; перерегулирование и время установления (±2 % ступени) считаются по кривой отклика.</p>
+  </div>
+  <div class="section">
+    <h2>16. Психрометрия: энтальпия, влагосодержание, влажный термометр</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Температура, °C</label><input type="number" id="engPsyT" step="0.1" value="24"></div>
+      <div class="field"><label>Относительная влажность, % RH</label><input type="number" id="engPsyRh" step="1" min="1" max="100" value="50"></div>
+      <div class="field"><label>Барометрическое давление, кПа</label><input type="number" id="engPsyP" step="0.1" min="50" max="110" value="101.3"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPsyGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engPsyOut" style="font-size:14px;"></p>
+    <p class="hint">Насыщение по Магнусу: p<sub>s</sub> = 611,2·exp(17,62·t/(243,12+t)), Па. Влагосодержание w = 0,62198·p<sub>v</sub>/(P−p<sub>v</sub>) кг/кг с.в.; энтальпия h = 1,006·t + w·(2501 + 1,86·t), кДж/кг; плотность ρ = Квант/(287,055·T)·1/(1 + 1,6078·w). Влажный термометр — из психрометрического уравнения p<sub>s</sub>(t<sub>м</sub>) − p<sub>v</sub> = A·P·(t − t<sub>м</sub>), A ≈ 0,000662 1/К (бисекция). Для актов испытаний используйте поверенные приборы.</p>
+  </div>
+
+  <div class="section">
+    <h2>17. Фреоновая трасса R410A: диаметры и потеря производительности</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Холодопроизводительность, кВт</label><input type="number" id="engTraceQ" step="1" min="1" value="40"></div>
+      <div class="field"><label>Длина жидкостной линии, м</label><input type="number" id="engTraceLl" step="1" min="0" value="20"></div>
+      <div class="field"><label>Длина газовой линии, м</label><input type="number" id="engTraceLg" step="1" min="0" value="25"></div>
+      <div class="field"><label>Перепад высот наружный−внутренний, м (+ наружный выше)</label><input type="number" id="engTraceH" step="1" value="10"></div>
+      <div class="field"><label>Потеря по жидкостной линии, %/м</label><input type="number" id="engTraceKl" step="0.01" value="0.03"></div>
+      <div class="field"><label>Потеря по газовой линии, %/м</label><input type="number" id="engTraceKg" step="0.01" value="0.25"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engTraceGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engTraceOut" style="font-size:14px;"></p>
+    <p class="hint">Массовый расход m = Q/Δh<sub>исп</sub>, Δh = 150 кДж/кг (R410A: испарение +5 °C, конденсация +45 °C, переохлаждение 5 К). Плотности: жидкость ≈ 1050 кг/м³; всасывание ≈ 26 кг/м³ (+5 °C); нагнетание ≈ 80 кг/м³ (+50 °C). Скорости: жидкость 0,8–2,0 м/с; всасывание 8–15 м/с (в подъёмном участке ≥ 8 м/с для выноса масла); нагнетание 10–18 м/с. d = √(4·m/(π·ρ·v)). Потеря на высоту — 0,3 %/м. Масляные петли — при подъёме свыше 3 м каждые ~6 м. Все потери и диаметры уточняйте по таблицам производителя модели.</p>
+  </div>
+
+  <div class="section">
+    <h2>18. Трубопровод воды/гликоля: расход, диаметр, потери</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Мощность контура, кВт</label><input type="number" id="engPipeQ" step="1" min="1" value="100"></div>
+      <div class="field"><label>Рабочий перепад Δt, K</label><input type="number" id="engPipeDt" step="0.5" min="1" value="5"></div>
+      <div class="field"><label><label></label></label><select id="engPipeFl"><option value="998,4187,0.001" selected>Вода</option><option value="1032,3650,0.0032">Этиленгликоль 30 %</option><option value="1075,3260,0.0065">Этиленгликоль 50 %</option></select></div>
+      <div class="field"><label>Длина трассы, м</label><input type="number" id="engPipeL" step="1" min="1" value="50"></div>
+      <div class="field"><label>Отводов 90°, шт</label><input type="number" id="engPipeN90" step="1" min="0" value="8"></div>
+      <div class="field"><label>Тройников, шт</label><input type="number" id="engPipeNT" step="1" min="0" value="2"></div>
+      <div class="field"><label>K арматуры/клапанов, Σζ</label><input type="number" id="engPipeKv" step="0.5" min="0" value="5"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPipeGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engPipeOut" style="font-size:14px;"></p>
+    <p class="hint">Расход m = Q/(c<sub>p</sub>·Δt), кг/с; объёмный G = 3600·m/ρ. Скорость v = G/3600/(π·d²/4) — рекомендуемая 1,0–2,5 м/с (выбирается ближайший больший условный проход). Потери: Дарси–Вейсбах Δp = (λ·L/d + Σζ)·ρv²/2; λ = 0,316/Re<sup>0,25</sup> при Re > 2300, иначе 64/Re; Σζ = 0,9·отводы + 1,8·тройники + ζ<sub>арматуры</sub>. Норма удельных потерь — 100–250 Па/м.</p>
+  </div>
+
+  <div class="section">
+    <h2>19. Насос водяного контура (ЦВУ)</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Расход, м³/ч</label><input type="number" id="engPumpG" step="0.1" min="0.1" value="17.2"></div>
+      <div class="field"><label>Потери сети (расч. к. 18), кПа</label><input type="number" id="engPumpDp" step="1" min="0" value="80"></div>
+      <div class="field"><label>Статический подъём, м</label><input type="number" id="engPumpH" step="0.5" min="0" value="5"></div>
+      <div class="field"><label>Контур</label><select id="engPumpLoop"><option value="closed" selected>Замкнутый (циркуляционный)</option><option value="open">Открытый (со статическим подъёмом)</option></select></div>
+      <div class="field"><label>КПД насоса, доли</label><input type="number" id="engPumpEta" step="0.05" min="0.2" max="0.9" value="0.65"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPumpGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engPumpOut" style="font-size:14px;"></p>
+    <p class="hint">Напор H = Δp/(ρ·g) (+ h<sub>ст</sub> — только для открытого контура), м. Гидравлическая мощность P<sub>г</sub> = ρ·g·Q·H (Вт); электрическая P = P<sub>г</sub>/η. К рабочей точке добавляйте запас 10–15 % на неучтённые сопротивления и загрязнение; выбирайте насос по каталогу с рабочей точкой в трети правой части характеристики. Для N+1 контуров — по одному насосу на каждый, без общего резервного коллектора без обоснования.</p>
+  </div>
+
+  <div class="section">
+    <h2>20. Расширительный бак системы холодоснабжения</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Объём системы, л</label><input type="number" id="engExpV" step="10" min="10" value="500"></div>
+      <div class="field"><label>Рабочий перепад ΔT, K</label><input type="number" id="engExpDt" step="1" min="1" value="20"></div>
+      <div class="field"><label><label></label></label><select id="engExpFl"><option value="0.00026" selected>Вода</option><option value="0.00034">Этиленгликоль 30 %</option><option value="0.00042">Этиленгликоль 50 %</option></select></div>
+      <div class="field"><label>Давление наполнения (статика), бар</label><input type="number" id="engExpP0" step="0.1" min="0.5" value="1.5"></div>
+      <div class="field"><label>Настройка предохранительного клапана, бар</label><input type="number" id="engExpPv" step="0.1" min="1" value="4"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engExpGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engExpOut" style="font-size:14px;"></p>
+    <p class="hint">Расширение ΔV = V<sub>сист</sub>·ε·ΔT; объём бака V = ΔV·P<sub>кл</sub>/(P<sub>кл</sub> − P<sub>0</sub>) (закон Бойля—Мариотта), с запасом 10 %. Эффективный коэффициент расширения ε: вода ≈ 0,00026 1/К в диапазоне 7–45 °C; гликоли выше — по данным производителя теплоносителя. Проверьте также полезный объём на отбор воздуха и минимальное давление на всасе насоса (кавитация: NPSH).</p>
+  </div>
+
+  <div class="section">
+    <h2>21. Регулирующий клапан: Kvs ↔ перепад давления</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Расход, м³/ч</label><input type="number" id="engKvsQ" step="0.1" min="0.1" value="17.2"></div>
+      <div class="field"><label>Перепад на клапане, бар</label><input type="number" id="engKvsDp" step="0.05" min="0.01" value="0.3"></div>
+      <div class="field"><label>Kvs клапана</label><input type="number" id="engKvsK" step="0.5" min="0.5" value="25"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-yellow" id="engKvsGoQ" type="button">Расход и ΔP → Kvs</button>
+      <button class="btn btn-outline" id="engKvsGoK" type="button">Kvs → перепад</button>
+    </div>
+    <p class="hint" id="engKvsOut" style="font-size:14px;"></p>
+    <p class="hint">Kvs = Q/√Δp; обратный расчёт Δp = (Q/Kvs)². Ряд Kvs: 1,0; 1,6; 2,5; 4; 6,3; 10; 16; 25; 40; 63; 100. Для регулирующих контуров принимайте авторитет клапана 0,3–0,5 (доля перепада контура на клапане) — иначе характеристика управления искажается. Для гликоля вводите поправку на вязкость по каталогу производителя арматуры.</p>
+  </div>
+
+  <div class="section">
+    <h2>22. Фрикулинг: часы и годовая экономия</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Регион (климатическая норма)</label>
+        <select id="engFreeRegion">
+          <option value="">— ввести часы вручную —</option>
+          <option value="Москва" selected>Москва</option>
+          <option value="Санкт-Петербург">Санкт-Петербург</option>
+          <option value="Екатеринбург">Екатеринбург</option>
+          <option value="Новосибирск">Новосибирск</option>
+          <option value="Нижний Новгород">Нижний Новгород</option>
+          <option value="Казань">Казань</option>
+          <option value="Самара">Самара</option>
+          <option value="Ростов-на-Дону">Ростов-на-Дону</option>
+          <option value="Краснодар">Краснодар</option>
+          <option value="Красноярск">Красноярск</option>
+          <option value="Иркутск">Иркутск</option>
+          <option value="Хабаровск">Хабаровск</option>
+          <option value="Владивосток">Владивосток</option>
+          <option value="Тюмень">Тюмень</option>
+          <option value="Омск">Омск</option>
+          <option value="Норильск">Норильск</option>
+          <option value="Якутск">Якутск</option>
+        </select>
+      </div>
+      <div class="field"><label>Холодильная нагрузка, кВт</label><input type="number" id="engFreeQ" step="1" min="1" value="100"></div>
+      <div class="field"><label>Часов в год при t<sub>нар</sub> < 7 °C</label><input type="number" id="engFreeH7" step="10" min="0" value="1500"></div></div>
+      <div class="field"><label>Часов при 7–10 °C</label><input type="number" id="engFreeH10" step="10" min="0" value="1000"></div>
+      <div class="field"><label>Часов при 10–13 °C</label><input type="number" id="engFreeH13" step="10" min="0" value="800"></div>
+      <div class="field"><label>Часов при 13–16 °C</label><input type="number" id="engFreeH16" step="10" min="0" value="700"></div>
+      <div class="field"><label>COP компрессорной части</label><input type="number" id="engFreeCop" step="0.1" min="1" value="3.5"></div>
+      <div class="field"><label>Доля вентиляторов от компрессорной, %</label><input type="number" id="engFreeF" step="1" min="0" value="8"></div>
+      <div class="field"><label>Тариф, ₽/кВт·ч</label><input type="number" id="engFreeTar" step="0.5" min="0" value="8"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engFreeGo" type="button">Рассчитать экономию</button></div>
+    <p class="hint" id="engFreeOut" style="font-size:14px;"></p>
+    <p class="hint">Часы по выбранному региону подставляются по нормам СП 131.13330.2025 (средние месячные температуры, данные ГГО) методом бинов; разброс внутри месяца откалиброван по табличным продолжительностям периодов со среднесуточной температурой ≤ 0, ≤ 8 и ≤ 10 °C (невязка ~1 %). После подстановки часы можно править вручную. Модель покрытия нагрузки: при t < 7 °C — 100 % нагрузки (полный фрикулинг), 7–10 °C — 85 %, 10–13 °C — 60 %, 13–16 °C — 30 %. Сэкономленная электроэнергия компрессоров = Σ(доля·Q·часы)/COP; вентиляторы и насосы продолжают работать (их доля не экономится). Границы и доли зависят от схемы (прямой, гликолевый, с промежуточным контуром) и точки росы наружного воздуха; для точных годовых оценок используйте данные метеостанции площадки.</p>
+  </div>
+
+  <div class="section">
+    <h2>23. PUE и годовое энергопотребление</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>ИТ-нагрузка, кВт·ч/год</label><input type="number" id="engPueIt" step="1000" min="1" value="1752000"></div>
+      <div class="field"><label>Охлаждение, кВт·ч/год</label><input type="number" id="engPueCool" step="1000" min="0" value="876000"></div>
+      <div class="field"><label>Освещение, кВт·ч/год</label><input type="number" id="engPueLight" step="1000" min="0" value="35000"></div>
+      <div class="field"><label>Прочее и потери, кВт·ч/год</label><input type="number" id="engPueOther" step="1000" min="0" value="87000"></div>
+      <div class="field"><label>Тариф, ₽/кВт·ч</label><input type="number" id="engPueTar" step="0.5" min="0" value="8"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engPueGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engPueOut" style="font-size:14px;"></p>
+    <p class="hint">PUE = W<sub>общ</sub>/W<sub>ИТ</sub> по методике ГОСТ Р ИСО/МЭК 30134-2 (категория измерения — по фактическому уровню оборудования счётчиков: PUE 1–4). Отчётность — за 12 скользящих месяцев. Нормативных потолков PUE в РФ нет; ориентиры — 1,2–1,4 для новых машинных залов, 1,5–1,8 для залах с DX без фрикулинга.</p>
+  </div>
+
+  <div class="section">
+    <h2>24. Теплоприток через ограждения и инфильтрацию</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Площадь ограждений, м²</label><input type="number" id="engWallA" step="5" min="0" value="200"></div>
+      <div class="field"><label>Приведённое U, Вт/(м²·К)</label><input type="number" id="engWallU" step="0.05" min="0.05" value="0.35"></div>
+      <div class="field"><label>Перепад снаружи/внутри, K</label><input type="number" id="engWallDt" step="0.5" min="0" value="10"></div>
+      <div class="field"><label>Объём помещения, м³</label><input type="number" id="engWallV" step="10" min="0" value="500"></div>
+      <div class="field"><label>Кратность инфильтрации, 1/ч</label><input type="number" id="engWallN" step="0.1" min="0" value="0.5"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engWallGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engWallOut" style="font-size:14px;"></p>
+    <p class="hint">Трансмиссионный теплоприток Q = U·A·ΔT; инфильтрация Q<sub>инф</sub> = 0,337·n·V·ΔT (Вт). В явную нагрузку добавляйте солнечный теплоприток через окна и кровлю (в серверных без окон обычно неактуально) и людей/освещение по нормам. Для машинных залов ЦОД ограждения дают обычно доли процента нагрузки — расчёт нужен для серверных в контуре здания и модульных решений.</p>
+  </div>
+
+  <div class="section">
+    <h2>25. Дренаж конденсата</h2>
+    <div class="grid grid-3">
+      <div class="field"><label>Скрытая холодопроизводительность, кВт</label><input type="number" id="engDrainQ" step="0.5" min="0.1" value="5"></div>
+      <div class="field"><label>Часов работы в сутки</label><input type="number" id="engDrainH" step="1" min="1" max="24" value="24"></div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;"><button class="btn btn-yellow" id="engDrainGo" type="button">Рассчитать</button></div>
+    <p class="hint" id="engDrainOut" style="font-size:14px;"></p>
+    <p class="hint">Конденсат m = Q<sub>скр</sub>/r, r ≈ 2450 кДж/кг (≈ 1,47 л/ч на кВт скрытой мощности). Диаметр дренажа — по каталогу модели; общий сифон обязателен (исключает запахи и подсос воздуха), уклон 1–2 %, температура воды до 60 °C. При DLC-зонах дренажи проектируются вместе с локализацией протечек по СП 541.</p>
+  </div>
+  
+
+</section>
+

@@ -1,0 +1,276 @@
+{
+ "source_sha256": "241f220239f6d4759d7d8618bc24d684e4355750428da6ac4322969924dcf349",
+ "parts": [
+  {
+   "kind": "html",
+   "name": "html/01-block.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": [
+    "assets/images/img_01.png",
+    "assets/images/img_02.png"
+   ]
+  },
+  {
+   "kind": "css",
+   "name": "css/01-root.css",
+   "open": "<style>",
+   "close": "</style>",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "css",
+   "name": "css/02-xs-news.css",
+   "open": "<style>",
+   "close": "</style>",
+   "lead": "\n\n\n",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/02-block.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": [
+    "assets/images/img_03.png"
+   ]
+  },
+  {
+   "kind": "html",
+   "name": "html/03-главная.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/04-продукция.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": [
+    "assets/images/img_09.webp",
+    "assets/images/img_06.webp",
+    "assets/images/img_11.webp",
+    "assets/images/img_07.webp",
+    "assets/images/img_05.webp",
+    "assets/images/img_08.webp",
+    "assets/images/img_10.webp",
+    "assets/images/img_13.webp",
+    "assets/images/img_04.webp",
+    "assets/images/img_12.webp"
+   ]
+  },
+  {
+   "kind": "html",
+   "name": "html/05-применение.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/06-подбор-модели.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/07-документ-для-печати-тх-вариантов-подбора.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/08-инженерия.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/09-обучение.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "css",
+   "name": "css/03-quiz-card.css",
+   "open": "<style>",
+   "close": "</style>",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/10-block.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/11-опросный-лист.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/12-загрузки.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/13-журнал.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/14-нормативная-база.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/15-контакты.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/16-панель-администратора.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/01-fmt.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/02-el.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n\n",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/17-block.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/03-module.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/04-el.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/05-scopeOf.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/06-module.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n\n",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/07-xsLoad.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n\n\n\n\n",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/08-multiTap.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n\n",
+   "assets": []
+  },
+  {
+   "kind": "js",
+   "name": "js/09-quizShufflePick.js",
+   "open": "<script>",
+   "close": "</script>",
+   "lead": "\n",
+   "assets": []
+  },
+  {
+   "kind": "html",
+   "name": "html/18-block.html",
+   "open": "",
+   "close": "",
+   "lead": "",
+   "assets": []
+  }
+ ],
+ "asset_index": {
+  "1": "assets/images/img_01.png",
+  "2": "assets/images/img_02.png",
+  "3": "assets/images/img_03.png",
+  "4": "assets/images/img_04.webp",
+  "5": "assets/images/img_05.webp",
+  "6": "assets/images/img_06.webp",
+  "7": "assets/images/img_07.webp",
+  "8": "assets/images/img_08.webp",
+  "9": "assets/images/img_09.webp",
+  "10": "assets/images/img_10.webp",
+  "11": "assets/images/img_11.webp",
+  "12": "assets/images/img_12.webp",
+  "13": "assets/images/img_13.webp"
+ }
+}
