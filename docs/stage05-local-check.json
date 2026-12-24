@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-24",
+  "activation_commit": "3797eec43bd9435562b195a7da47c6ebb07cd72f",
+  "rollback_commit": "17f87dbdde73a7354b52b64a321b6de48f2bd2ec",
+  "build_from_exact_github_commit_matches_tested_build": true,
+  "tested_html_sha256": "9a8725b543d8f55a424349b4dd4058690610af8d312b07e48dc241839bf71c50",
+  "local_browser_suites_passed": 13,
+  "source_checks_passed": true,
+  "production_verification": "pending; first check saw previous release",
+  "additional_local_checks_passed": ["malformed draft recovery", "storage unavailable warning", "cross-tab overwrite paused", "TXT contains restored snapshot once"]
+}
