@@ -1,0 +1,112 @@
+<!-- ================= ПОДБОР МОДЕЛИ ================= -->
+<section class="site-page" id="page-select" hidden>
+  <h1 class="page-title">Подбор модели</h1>
+  <p class="lead">Предварительный подбор по линейке «Импульс» на данных каталога. Подбор оценочный: окончательную модель и диаграммы производительности (derating) подтверждает ООО «Системотехника».</p>
+
+  <div class="section">
+    <h2>Исходные данные</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Размещение оборудования</label>
+        <select id="selPlacement">
+          <option value="rack">В стойку 19″</option>
+          <option value="row">Стойки в рядах (горячий/холодный коридор)</option>
+          <option value="room">Отдельное помещение / пристенная установка</option>
+        </select>
+      </div>
+      <div class="field"><label>Полная тепловая нагрузка, кВт</label><input type="number" id="selLoad" step="0.1" min="0" placeholder="например, 45"></div>
+      <div class="field"><label>Явная доля тепла (SHR)</label>
+        <select id="selShr">
+          <option value="1.0">≈1,0 — сухая ИТ-нагрузка</option>
+          <option value="0.9" selected>≈0,9 — типовая ИТ</option>
+          <option value="0.8">≈0,8 — заметная влажностная нагрузка</option>
+        </select>
+      </div>
+      <div class="field"><label>Резервирование</label>
+        <select id="selRed">
+          <option value="N">N (без резерва)</option>
+          <option value="N+1" selected>N+1</option>
+          <option value="2N">2N</option>
+        </select>
+      </div>
+      <div class="field"><label>Целевая t° в помещении, °C</label><input type="number" id="selTemp" step="0.1" value="24"></div>
+      <div class="field"><label>Целевая влажность, % RH</label><input type="number" id="selHum" min="0" max="100" value="50"></div>
+      <div class="field"><label>Питание на объекте</label>
+        <select id="selVolt">
+          <option value="380" selected>380 В / 3N~</option>
+          <option value="220">220 В~</option>
+          <option value="any">Любое</option>
+        </select>
+      </div>
+      <div class="field"><label>Запас по мощности, %</label><input type="number" id="selMargin" step="5" min="0" value="10"></div>
+      <div class="field"><label>Рабочий перепад воздуха Δt, K</label><input type="number" id="selDt" step="1" min="3" max="16" value="10"></div>
+    </div>
+
+  <div class="section" id="selFilters">
+    <h2>Дополнительные фильтры (опционально)</h2>
+    <div class="grid grid-4">
+      <div class="field"><label>Серия</label>
+        <select id="selSeries">
+          <option value="" selected>Авто (по размещению и нагрузке)</option>
+          <option value="P">Квант — в стойку 19″</option>
+          <option value="IR">Струна — межрядные (In-row)</option>
+          <option value="S">Фотон — шкафные (малые помещения)</option>
+          <option value="L">Бозон — большие помещения</option>
+        </select>
+      </div>
+      <div class="field"><label>Раздача воздуха</label>
+        <select id="selAirflow">
+          <option value="" selected>Не указана</option>
+          <option value="up">Верхняя (upflow)</option>
+          <option value="down">Нижняя (downflow, фальшпол)</option>
+          <option value="inrow">In-row</option>
+          <option value="rack">В стойку 19″</option>
+        </select>
+      </div>
+    </div>
+    <div class="sub">Опции внутреннего блока</div>
+    <div class="checks" id="selOpts">
+      <label><input type="checkbox"> Пароувлажнитель</label>
+      <label><input type="checkbox"> Электрический нагреватель</label>
+      <label><input type="checkbox"> Дренажный насос</label>
+      <label><input type="checkbox"> Датчик протечки</label>
+      <label><input type="checkbox"> Воздушный клапан</label>
+      <label><input type="checkbox"> Фильтры повышенного класса</label>
+    </div>
+    <div class="sub">Протоколы и интеграция</div>
+    <div class="checks" id="selProto">
+      <label><input type="checkbox"> CAN (группа до 64 блоков)</label>
+      <label><input type="checkbox"> Modbus RTU (RS485)</label>
+      <label><input type="checkbox"> Modbus TCP</label>
+      <label><input type="checkbox"> SNMP</label>
+      <label><input type="checkbox"> BACnet</label>
+    </div>
+    <p class="hint">Фильтры необязательны: жёстко работают серия и питание, опции и протоколы дают предупреждения — точную матрицу опций по моделям подтверждает поставщик. Выбранные фильтры переносятся в опросный лист (разделы 6 и 9) и включаются в PDF с ТХ вариантов.</p>
+  </div>
+
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-yellow" id="selGo" type="button">Подобрать модель</button>
+      <button class="btn btn-outline" id="selToSurvey" type="button" style="display:none;">Перенести в опросный лист</button>
+      <button class="btn btn-outline no-print" id="selPdfBtn" type="button" style="display:none;">📄 PDF: ТХ вариантов</button>
+    </div>
+  </div>
+
+  <div class="section" id="selResult" style="display:none;">
+    <h2>Результат подбора</h2>
+    <div id="selWarnings"></div>
+    <p class="hint" id="selReq"></p>
+    <table>
+      <thead><tr><th>Модель</th><th>База</th><th>Холод, кВт</th><th>Блоков, шт</th><th>Σ холод, кВт (уст. / гарант.)</th><th>Воздух м³/ч: треб. / гарант.</th><th>Цена/блок, ₽</th><th>Σ цена, ₽</th><th>Питание</th><th>Статус</th><th>Корзина</th></tr></thead>
+      <tbody id="selRows"></tbody>
+    </table>
+    <p class="hint" id="selBest"></p>
+    <p class="hint">Односистемные модели серии Бозон — Бозон-25…Бозон-60; двухсистемные (два независимых контура в одном корпусе) — Бозон-65…Бозон-120, они служат также для частичного резервирования внутри одного корпуса. Конфигурацию подтверждает поставщик.</p>
+  </div>
+
+  <div class="section">
+    <h2>Как это считается</h2>
+    <p class="hint">Число блоков N = нагрузка с запасом, делённая на номинальную холодопроизводительность модели (округление вверх); для N+1 добавляется один резервный блок, для 2N схема удваивается. Требуемый расход воздуха оценивается по явному теплу: V ≈ Q<sub>явн</sub> × 2982 / Δt, м³/ч. Каталожные номиналы: серии Фотон и Бозон — при возвратном воздухе 24 °C / 50% RH, серия Струна — при 37 °C / 24% RH (снаружи 35 °C), серия Квант — явная 100% (наружные блоки −15…+45 °C). При отклонении условий фактическая производительность меняется — итог подтверждает поставщик. При N+1 и 2N проверки ведутся по гарантированным значениям — после расчётного отказа одного блока (ветви); для Фотона и Бозона дополнительно проверяется явная производительность (SHR 0,9 в номинале). Внимание: из-за разных номинальных условий прямое сравнение паспортной мощности серий между собой некорректно — при смешанных схемах ((например, Струна рядом с Фотон/Бозон)) сверяйтесь с диаграммами производительности (derating). Цены в таблице — ориентировочные значения, заданные поставщиком в панели администратора (если цена не задана — «—»).</p>
+  </div>
+  
+  
+</section>
+

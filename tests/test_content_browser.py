@@ -1,0 +1,48 @@
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
+import json
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(ROOT)))
+Thread(target=server.serve_forever,daemon=True).start()
+base='http://127.0.0.1:'+str(server.server_port)+'/'
+results=[]
+try:
+ with sync_playwright() as pw:
+  for browser in ['chromium','firefox','webkit']:
+   engine=getattr(pw,browser).launch(headless=True)
+   for width in [320,390,1440]:
+    ctx=engine.new_context(viewport={'width':width,'height':844},accept_downloads=True);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(base+'#downloads',wait_until='networkidle')
+    assert page.locator('.doc-model:visible').count()==29
+    page.locator('#docSeries').select_option('Квант');assert page.locator('.doc-model:visible').count()==4
+    page.locator('#docSeries').select_option('');page.locator('#docSearch').fill('Струна-12');assert page.locator('.doc-model:visible').count()==1
+    href=page.locator('.doc-model:visible .doc-link').first.get_attribute('href')
+    response=ctx.request.get(base+href);assert response.status==200 and response.body().startswith(b'%PDF-')
+    if browser=='chromium':
+     with page.expect_download() as ev:page.locator('.doc-model:visible .doc-link').first.click()
+     assert ev.value.failure() is None
+    page.locator('#docSearch').fill('неизвестная модель');assert page.locator('.doc-model:visible').count()==0
+    assert 'не найдены' in page.locator('#docResults').inner_text()
+    page.locator('#docSearch').fill('')
+    for route in ['downloads','products','journal']:
+     page.goto(base+'#'+route,wait_until='networkidle')
+     if route=='products':assert page.locator('#brochures .card').count()==4
+     if route=='journal':
+      assert page.locator('.journal-article').count()==3
+      page.locator('[data-journal-target]').last.click()
+      page.wait_for_function("document.activeElement.tagName==='H2'")
+     # Check new content locally; legacy header overflow is reported separately.
+     selector={'downloads':'#page-downloads','products':'#brochures','journal':'#page-journal'}[route]
+     overflow=page.locator(selector).evaluate('(el)=>({scroll:el.scrollWidth,client:el.clientWidth,body:document.documentElement.scrollWidth,viewport:innerWidth})')
+     assert overflow['scroll']<=overflow['client']+1,(route,width,overflow)
+     results.append({'browser':browser,'width':width,'route':route,'content_no_overflow':True,'page_overflow_px':max(0,overflow['body']-overflow['viewport'])})
+    assert not errors,errors
+    ctx.close()
+   engine.close()
+ print(json.dumps(results,ensure_ascii=False,indent=2))
+finally:server.shutdown()

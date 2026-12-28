@@ -1,0 +1,6 @@
+{
+  "source_failure_stops_browser_tests": true,
+  "nonzero_failure_exit": true,
+  "timeout_terminated_and_reported": true,
+  "acceptance_passed_processes": 7
+}

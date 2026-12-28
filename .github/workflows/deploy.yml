@@ -1,0 +1,112 @@
+name: Validate, archive and deploy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bootstrap_history:
+        description: "Explicitly start a new candidate archive chain (first run only)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    outputs:
+      candidate_name: ${{ steps.candidate-name.outputs.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install acceptance dependencies
+        run: |
+          python -m pip install -r requirements-test.txt
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Check acceptance runner
+        run: python tests/test_validate_pr.py
+      - name: Full acceptance gate
+        run: python -u scripts/validate_pr.py --suite full --browsers chromium firefox webkit
+      - name: Import previous verified candidate archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOTSTRAP_HISTORY: ${{ inputs.bootstrap_history || false }}
+        run: |
+          args=()
+          if [ "$BOOTSTRAP_HISTORY" = "true" ]; then args+=(--allow-bootstrap); fi
+          python scripts/fetch_previous.py --output artifacts/previous "${args[@]}"
+      - name: Prepare archive, catalog and public directory
+        run: python scripts/ci_release.py --output artifacts/release --previous artifacts/previous/archives --commit "$GITHUB_SHA"
+      - id: candidate-name
+        run: echo "name=release-candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Preserve candidate archive and catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/release/archives/
+            artifacts/release/release-history.json
+            artifacts/release/candidate.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve acceptance logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/pr-check/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifacts/release/site
+  deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify-publication:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.candidate_name }}
+          path: artifacts/expected
+      - name: Compare published bytes with verified candidate
+        env:
+          PUBLICATION_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python scripts/verify_publication.py --bundle artifacts/expected --url "$PUBLICATION_URL" --report artifacts/publication-check/result.json
+      - name: Preserve publication observation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/publication-check/
+          if-no-files-found: warn
+          retention-days: 90

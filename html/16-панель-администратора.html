@@ -1,0 +1,92 @@
+<!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
+<button type="button" id="adminBtn" title="Панель администратора">⚙ Панель</button>
+<button type="button" id="ceBtn" title="Редактор контента: правка любого текста на сайте">✎ Контент</button>
+
+<div id="adminPanel">
+  <div class="ap-head"><b>Панель администратора</b><button type="button" id="apClose" title="Закрыть">✕</button></div>
+
+  <div class="ap-block">
+    <div class="ap-title">Шапка и реквизиты</div>
+    <label>Название марки<input id="apBrand" placeholder="ИМПУЛЬС"></label>
+    <label>Подзаголовок<input id="apSub" placeholder="прецизионное кондиционирование • ООО «Системотехника»"></label>
+    <label>Организация<input id="apOrg" placeholder="ООО «Системотехника»"></label>
+    <label>Адрес<input id="apAddr" placeholder="125239, г. Москва, ул. Коптевская, д. 73, стр. 1"></label>
+    <label>Телефон<input id="apTel" placeholder="+7 (495) 255-03-39"></label>
+    <label>E-mail<input id="apMail" placeholder="info@sstmk.ru"></label>
+    <label>Сайт<input id="apSite" placeholder="www.sstmk.ru"></label>
+  </div>
+
+  <div class="ap-block">
+    <div class="ap-title">Отправка письма</div>
+    <label>Адрес получателя<input id="apEmail" placeholder="lva@sstmk.ru"></label>
+    <label>Тема письма<input id="apSubject" placeholder="Опросный лист «Импульс» (ООО «Системотехника») на прецизионный кондиционер"></label>
+  </div>
+
+  <div class="ap-block">
+    <div class="ap-title">Видимость разделов опросного листа</div>
+    <div class="ap-checks">
+      <label><input type="checkbox" id="apHide1"> Скрыть 1. Проект</label>
+      <label><input type="checkbox" id="apHide2"> Скрыть 2. Помещение</label>
+      <label><input type="checkbox" id="apHide3"> Скрыть 3. Климат</label>
+      <label><input type="checkbox" id="apHide4"> Скрыть 4. Микроклимат</label>
+      <label><input type="checkbox" id="apHide5"> Скрыть 5. Мощность и резервирование</label>
+      <label><input type="checkbox" id="apHide6"> Скрыть 6. Выбор серии и модели</label>
+      <label><input type="checkbox" id="apHide7"> Скрыть 7. Электропитание</label>
+      <label><input type="checkbox" id="apHide8"> Скрыть 8. Наружные блоки</label>
+      <label><input type="checkbox" id="apHide9"> Скрыть 9. Управление и мониторинг</label>
+      <label><input type="checkbox" id="apHide10"> Скрыть 10. Монтаж и сервис</label>
+      <label><input type="checkbox" id="apHide11"> Скрыть 11. Документация</label>
+      <label><input type="checkbox" id="apHide12"> Скрыть 12. Примечания</label>
+      <label><input type="checkbox" id="apHideSig"> Скрыть блок «Подписи»</label>
+    </div>
+  </div>
+
+  <div class="ap-block" id="apPricesBlock" style="display:none;">
+    <div class="ap-title">Цены моделей (₽ за блок, ориентировочные)</div>
+    <div id="apPriceList"></div>
+    <div class="ap-btns" style="margin-top:8px;">
+      <button type="button" id="apPriceImport">📥 Импорт из Excel/CSV</button>
+      <button type="button" id="apPriceTpl">⬇ Шаблон CSV</button>
+    </div>
+    <input type="file" id="apPriceFile" accept=".xlsx,.xls,.csv" style="display:none;">
+    <p class="ap-note">Цены хранятся в этом браузере (localStorage) на этом компьютере. В подбор они подставляются автоматически: цена за блок и сумма по схеме. Импорт: XLSX/XLS (нужен интернет для парсера) или CSV — офлайн. Формат: строка «модель; база; цена». После импорта проверьте значения и нажмите «Сохранить настройки» — или цены уже сохранены импортом.</p>
+  </div>
+  <div class="ap-btns" style="margin-bottom:12px;">
+    <button type="button" id="apPriceShow">💰 Цены моделей</button>
+    <button type="button" id="apOptShow">🧩 Цены опций</button>
+  </div>
+
+  <div class="ap-block" id="apOptBlock" style="display:none;">
+    <div class="ap-title">Цены опций (₽ за блок, ориентировочные)</div>
+    <div id="apOptList"></div>
+    <p class="ap-note">Цены опций прибавляются к цене блока в корзине и учитываются в сумме по корзине и в экспорте. Пустое поле — опция без цены. Хранятся в localStorage этого браузера; в подбор добавляются строкой «опции: +₽/блок» при выбранных фильтрах.</p>
+  </div>
+
+  <div class="ap-block">
+    <div class="ap-title">Битрикс24 (интеграция)</div>
+    <label>URL входящего вебхука<input id="apB24" placeholder="https://ваш-портал.bitrix24.ru/rest/1/xxxxx/"></label>
+    <label>ID ответственного (ASSIGNED_BY_ID), опц.<input id="apB24User" placeholder="например, 1"></label>
+    <p class="ap-note">Вебхук получается в Битрикс24: Разработчикам → Другое → Входящий вебхук (права: CRM). Заполненный лист уходит лидом: заголовок с названием проекта, контакты и полный текст листа в описании. Кнопка «📤 В Битрикс24» появится в блоке отправки после сохранения URL.</p>
+  </div>
+
+  <div class="ap-block">
+    <div class="ap-title">Блокировка данных</div>
+    <label>Пароль доступа к панели (введите новый, чтобы изменить; пусто — не менять)<input id="apPanelPass" type="password" autocomplete="new-password" placeholder="••••••"></label>
+    <label>PIN разблокировки<input id="apPin" placeholder="пусто — разблокировка без PIN"></label>
+    <label class="check-inline"><input type="checkbox" id="apLockOnLoad"> Блокировать поля опросного листа при каждом открытии</label>
+    <p class="ap-note">Панель и все настройки открываются после пароля доступа. Пароль по умолчанию — 12345, смените его в поле выше и нажмите «Сохранить настройки». «Сброс настроек» возвращает пароль по умолчанию. Защита программная: пароль хранится в этом браузере (хеш SHA-256), данные в localStorage он не шифрует — для реальной защиты используйте Basic Auth на сервере. Поля по умолчанию не блокируются: «Заблокировать» действует до перезагрузки страницы, а галочка «Блокировать при каждом открытии» — на постоянной основе.</p>
+    <div class="ap-btns">
+      <button type="button" id="apLock" class="ap-prim">🔒 Заблокировать поля</button>
+      <button type="button" id="apUnlock">🔓 Разблокировать</button>
+      <button type="button" id="apClear">Очистить все поля</button>
+      <button type="button" id="apReset">Сброс настроек</button>
+    </div>
+  </div>
+
+  <div class="ap-actions">
+    <button type="button" id="apSave" class="ap-prim">Сохранить настройки</button>
+  </div>
+  <p id="apStatus"></p>
+  <p class="ap-note">Настройки и блокировка хранятся в этом браузере на этом компьютере: при открытии файла на другом ПК или в другом браузере применяются значения по умолчанию. Блокировка защищает от случайных правок, а не от умышленного изменения файла.</p>
+</div>
+
