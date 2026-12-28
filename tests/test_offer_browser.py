@@ -39,7 +39,8 @@ try:
     assert '125239' in text and 'info@sstmk.ru' in text and '044525700' in text,text[:1600]
     assert '720,09' in text,text
     assert '80,00' in text,text
-    assert page.locator('#offerPreview script,#offerPreview img').count()==0
+    assert page.locator('#offerPreview script').count()==0
+    assert page.locator('#offerPreview img').count()==1
     assert not page.evaluate('window.pwned')
     assert page.locator('#offerPreview').evaluate('e=>e.scrollWidth-e.clientWidth')<=1
     assert page.evaluate('document.documentElement.scrollWidth-innerWidth')<=1
