@@ -32,6 +32,8 @@ try:
     page.locator('#offer-project').fill('Серверная А')
     page.locator('#offer-discount').fill('10')
     text=page.locator('#offerPreview').inner_text()
+    assert page.locator('#offerPreview .offer-brand img[alt="Логотип System Technik"]').count()==1
+    assert page.locator('#offerPreview .offer-brand img').get_attribute('src').startswith('data:image/webp;base64,')
     assert 'ООО «ТЕСТ»' in text.upper(),text[:1200]
     assert 'SYSTEM TECHNIK' not in text and 'pure energy' not in text,text[:1200]
     assert '125239' in text and 'info@sstmk.ru' in text and '044525700' in text,text[:1600]
