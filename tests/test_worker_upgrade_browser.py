@@ -148,5 +148,6 @@ except Exception as exc:
  report['passed']=False;report['error']=repr(exc);raise
 finally:
  server.shutdown()
+ (ROOT/'artifacts/migration-handover').mkdir(parents=True, exist_ok=True)
  (ROOT/'artifacts/migration-handover/results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
  print(json.dumps(report,ensure_ascii=False,indent=2))
