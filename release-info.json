@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-price-unknown-1",
+  "version": "2026.12.28-offer-price-unknown-2",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-price-unknown-2",
+      "date": "2026-12-28",
+      "notes": [
+        "Документация КП обновлена: выбранные опции без цены не считаются бесплатными; нулевая цена должна быть задана явно."
+      ]
+    },
     {
       "version": "2026.12.28-offer-price-unknown-1",
       "date": "2026-12-28",
