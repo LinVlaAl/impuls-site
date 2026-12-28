@@ -1,8 +1,16 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-template-rebuild-8",
+  "version": "2026.12.28-offer-template-rebuild-9",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-template-rebuild-9",
+      "date": "2026-12-28",
+      "notes": [
+        "Шапка КП приведена к фактическому Word-образцу: в первой колонке отображается наименование продавца из настроек, во второй — адрес и контакты, в третьей — сайт.",
+        "Удалена вымышленная англоязычная надпись SYSTEM TECHNIK / pure energy; добавлены браузерные проверки шапки и реквизитов по исходному документу."
+      ]
+    },
     {
       "version": "2026.12.28-offer-template-rebuild-8",
       "date": "2026-12-28",

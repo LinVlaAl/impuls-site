@@ -32,6 +32,9 @@ try:
     page.locator('#offer-project').fill('Серверная А')
     page.locator('#offer-discount').fill('10')
     text=page.locator('#offerPreview').inner_text()
+    assert 'ООО «ТЕСТ»' in text.upper(),text[:1200]
+    assert 'SYSTEM TECHNIK' not in text and 'pure energy' not in text,text[:1200]
+    assert '125239' in text and 'info@sstmk.ru' in text and '044525700' in text,text[:1600]
     assert '720,09' in text,text
     assert '80,00' in text,text
     assert page.locator('#offerPreview script,#offerPreview img').count()==0
