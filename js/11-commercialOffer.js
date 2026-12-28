@@ -13,12 +13,12 @@
       ['vat','НДС','22% включён в цену'],
       ['signRole','Должность',''],['signName','ФИО','']
     ];
-    wrap.innerHTML = '<div class="offer-panel"><div class="offer-toolbar"><h2 id="offerTitle">Коммерческое предложение</h2><button id="offerClose" type="button">Закрыть</button></div>' +
+    wrap.innerHTML = '<div class="offer-panel"><div class="offer-actions"><h2 id="offerTitle">Коммерческое предложение</h2><button id="offerClose" type="button">Закрыть</button></div>' +
       '<p class="offer-hint">Заполните адресата и условия. Макет предпросмотра повторяет структуру предоставленного образца. Реквизиты берутся из настроек сайта; данные КП не сохраняются после закрытия.</p>' +
       '<div class="offer-fields">' + fields.map(function(f){return '<label>'+f[1]+'<input id="offer-'+f[0]+'" maxlength="300" value="'+escPdf(f[2])+'"></label>';}).join('') +
       '<label>Скидка, %<input id="offer-discount" type="number" min="0" max="100" step="0.01" value="0"></label>' +
       '<label class="offer-note-field">Примечание<textarea id="offer-note" maxlength="4000"></textarea></label></div>' +
-      '<p id="offerStatus" role="status" aria-live="polite"></p><div class="offer-toolbar"><button id="offerPrint" type="button">Печать / сохранить PDF</button><button id="offerDownload" type="button">Скачать HTML КП</button></div><div id="offerPreview"></div></div>';
+      '<p id="offerStatus" role="status" aria-live="polite"></p><div class="offer-actions"><button id="offerPrint" type="button">Печать / сохранить PDF</button><button id="offerDownload" type="button">Скачать HTML КП</button></div><div id="offerPreview"></div></div>';
     cartOverlay.classList.remove('open');
     document.body.appendChild(wrap); document.body.classList.add('impul-offer-open');
     var focusBefore = document.activeElement;

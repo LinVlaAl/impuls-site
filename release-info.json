@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-template-rebuild-2",
+  "version": "2026.12.28-offer-template-rebuild-3",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-template-rebuild-3",
+      "date": "2026-12-28",
+      "notes": [
+        "Подключено штатное оформление панели действий диалога КП; внешний интерфейс использует общие стили сайта."
+      ]
+    },
     {
       "version": "2026.12.28-offer-template-rebuild-2",
       "date": "2026-12-28",
