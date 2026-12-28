@@ -38,7 +38,7 @@ try:
     assert not page.evaluate('window.pwned')
     assert page.locator('#offerPreview').evaluate('e=>e.scrollWidth-e.clientWidth')<=1
     assert page.evaluate('document.documentElement.scrollWidth-innerWidth')<=1
-    page.locator('#offer-discount').fill('100');assert not page.locator('#offerDownload').is_disabled();assert '0,00' in page.locator('#offerPreview .offer-totals strong').inner_text()
+    page.locator('#offer-discount').fill('100');assert not page.locator('#offerDownload').is_disabled();assert '0,00' in page.locator('#offerPreview .offer-total-row strong').inner_text()
     page.locator('#offer-discount').fill('-1');assert page.locator('#offerDownload').is_disabled()
     page.locator('#offer-discount').fill('101');assert page.locator('#offerDownload').is_disabled()
     page.locator('#offer-discount').fill('');assert page.locator('#offerPrint').is_disabled()
@@ -65,7 +65,7 @@ try:
     admin_run['optPrices']['Дренажный насос']=0
     page.evaluate('(a)=>localStorage.setItem("impul_site_admin_v1",JSON.stringify(a))',admin_run)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
-    assert 'Итого:' in page.locator('#offerPreview').inner_text()
+    assert 'Итог с НДС' in page.locator('#offerPreview').inner_text()
     assert 'неполная' not in page.locator('#offerPreview').inner_text().lower()
     page.locator('#offerClose').click();page.locator('#cartClose').click()
     # Missing base price must not appear as a complete offer.

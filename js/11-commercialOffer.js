@@ -6,7 +6,7 @@
     wrap.id = 'offerOverlay'; wrap.className = 'offer-overlay';
     wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true'); wrap.setAttribute('aria-labelledby','offerTitle');
     var fields = [
-      ['number','Номер КП',''],['customer','В компанию',''],['recipient','Кому',''],
+      ['number','Номер КП',''],['customer','В компанию',''],['recipient','Кому',''],['project','Объект / проект',''],
       ['valid','Срок действия','3 календарных дня'],
       ['delivery','Срок и место поставки','60–80 календарных дней; доставка до склада покупателя'],
       ['payment','Условия оплаты','Аванс 35%'],
@@ -82,7 +82,7 @@
       '<p class="offer-intro">В ответ на обращение предлагаем Вашему вниманию следующее оборудование:</p>' +
       (m.incomplete ? '<p class="offer-warning">Не все цены определены. Полная стоимость предложения не рассчитана; неизвестные цены не считаются бесплатными.</p>' : '') +
       '<table class="offer-table"><colgroup><col style="width:49%"><col style="width:13%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>Наименование</th><th>Количество</th><th>Цена с НДС ' + escPdf(vat.replace(/ включён в цену/i,'')) + '</th><th>Стоимость с НДС ' + escPdf(vat.replace(/ включён в цену/i,'')) + '</th></tr></thead><tbody>' + rows +
-      '<tr class="offer-total-row"><td colspan="3">Итог с НДС ' + escPdf(vat.replace(/ включён в цену/i,'')) + '</td><td class="offer-number"><strong>' + money(m.net) + '</strong></td></tr></tbody></table>' +
+      '<tr class="offer-total-row"><td colspan="3">Итог с НДС ' + escPdf(vat.replace(/ включён в цену/i,'')) + '</td><td class="offer-number offer-totals"><strong>' + money(m.net) + '</strong></td></tr></tbody></table>' +
       (m.discount > 0 ? '<p class="offer-discount">Скидка ' + m.discount.toLocaleString('ru-RU') + '% (' + money(m.saved) + ')</p>' : '') +
       '<h2>Условия поставки</h2><table class="offer-conditions"><tbody><tr><th>Срок поставки:</th><td>' + escPdf(field('delivery') || 'По согласованию') + '</td></tr>' +
       '<tr><th>Поставка:</th><td>' + escPdf(field('project') || 'Доставка до склада покупателя — по согласованию') + '</td></tr>' +
