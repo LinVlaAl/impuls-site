@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-price-unknown-9",
+  "version": "2026.12.28-offer-price-unknown-10",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-price-unknown-10",
+      "date": "2026-12-28",
+      "notes": [
+        "Добавлена адресная диагностика цены опции на границе localStorage → модель расчёта КП, чтобы локализовать потерю доплаты без изменения ожидаемой суммы."
+      ]
+    },
     {
       "version": "2026.12.28-offer-price-unknown-9",
       "date": "2026-12-28",
