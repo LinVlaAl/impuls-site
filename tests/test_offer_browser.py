@@ -19,10 +19,11 @@ try:
   for name in ['chromium','firefox','webkit']:
    browser=getattr(pw,name).launch(headless=True,**({'args':['--no-sandbox']} if name=='chromium' else {}))
    for width in [320,390,1440]:
+    admin_run=json.loads(json.dumps(admin))
     ctx=browser.new_context(viewport={'width':width,'height':900},accept_downloads=True,reduced_motion='reduce',service_workers='block')
     page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base,wait_until='networkidle')
-    page.evaluate('(x)=>{localStorage.setItem("impul_site_cart_v1",JSON.stringify(x.items));localStorage.setItem("impul_site_admin_v1",JSON.stringify(x.admin));}',{'items':items,'admin':admin})
+    page.evaluate('(x)=>{localStorage.setItem("impul_site_cart_v1",JSON.stringify(x.items));localStorage.setItem("impul_site_admin_v1",JSON.stringify(x.admin));}',{'items':items,'admin':admin_run})
     page.reload(wait_until='networkidle');saved=page.evaluate('localStorage.getItem("impul_site_cart_v1")')
     diagnostic=page.evaluate('''() => {const a=JSON.parse(localStorage.getItem("impul_site_admin_v1"));const c=JSON.parse(localStorage.getItem("impul_site_cart_v1"));return {optPrices:a.optPrices,selected:c[0].opts,direct:window.impulCartQuote(c,id=>a.prices[id],a.optPrices).rows[0]};}''')
     assert diagnostic['direct']['options']==0.02,diagnostic
@@ -55,14 +56,14 @@ try:
     page.locator('#offerClose').click();assert page.locator('#offerOverlay').count()==0
     assert page.evaluate('localStorage.getItem("impul_site_cart_v1")')==saved
     # A selected option without an explicit price must make the quote incomplete.
-    page.evaluate('(a)=>{delete a.optPrices["Дренажный насос"];localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
+    page.evaluate('(a)=>{delete a.optPrices["Дренажный насос"];localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin_run)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
     option_text=page.locator('#offerPreview').inner_text().lower()
     assert 'неполная' in option_text and 'некорректная цена опции' in option_text,option_text
     assert 'не рассчитано' in option_text,option_text
     # An explicitly configured zero price is valid and remains complete.
-    admin['optPrices']['Дренажный насос']=0
-    page.evaluate('(a)=>localStorage.setItem("impul_site_admin_v1",JSON.stringify(a))',admin)
+    admin_run['optPrices']['Дренажный насос']=0
+    page.evaluate('(a)=>localStorage.setItem("impul_site_admin_v1",JSON.stringify(a))',admin_run)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
     assert 'Итого:' in page.locator('#offerPreview').inner_text()
     assert 'неполная' not in page.locator('#offerPreview').inner_text().lower()
