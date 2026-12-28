@@ -71,6 +71,8 @@ def main():
         else:
             out.append(mrec['lead'] + mrec['open'] + content + mrec['close'])
     html = ''.join(out)
+    from offer_pipeline import enrich_offer
+    html = enrich_offer(html, ROOT)
     with open(os.path.join(ROOT, 'js', '10-surveyDraft.js'), encoding='utf-8') as f:
         draft_js = f.read()
     before, end, after = html.rpartition('</body>')
@@ -79,6 +81,10 @@ def main():
     html = before + '<script>\n' + draft_js + '\n</script>\n' + end + after
     from kvant_brochures import prepare_kvant_brochures
     html = prepare_kvant_brochures(html, ROOT)
+    from content_pipeline import enrich_site
+    html = enrich_site(html, ROOT)
+    from release_metadata import inject_release
+    html = inject_release(html, ROOT)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     sha = hashlib.sha256(html.encode('utf-8')).hexdigest()

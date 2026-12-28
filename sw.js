@@ -1,7 +1,7 @@
 /* Project-relative offline shell; only this application's cache is managed. */
 const PREFIX = 'impuls-site:' + new URL(self.registration.scope).pathname + ':';
 // Updated deterministically by build.py when the published HTML changes.
-const CACHE = PREFIX + 'shell-50e2952195dbf93871d721d2';
+const CACHE = PREFIX + 'shell-d965ff2c1b03f2aae617e51c';
 const ROOT = self.registration.scope;
 const SHELL = new URL('index.html', ROOT).href;
 self.addEventListener('install', event => {

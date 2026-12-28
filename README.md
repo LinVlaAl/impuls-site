@@ -108,3 +108,13 @@ Pages отдаст сайт без всяких Actions.
   если понимаете порядок сборки).
 - Хеш в `parts-manifest.json` (поле `source_sha256`) — эталон разбивки; служебное поле,
   на работу сайта не влияет.
+
+
+## Этап 22: версия и история
+См. docs/stage22-release-and-history.md. Версия задаётся в release-info.json. Результаты проверок поставляются отдельно от публичного сайта.
+
+## Проверка публикации (этап 25)
+
+`python scripts/verify_publication.py --bundle artifacts/release --url https://OWNER.github.io/REPO/ --report artifacts/publication-check/result.json`
+
+Подробности и ограничения: docs/stage25-publication-check.md.
