@@ -30,9 +30,12 @@ try:
   assert len(reader.pages)>1
   for i in range(1,41):assert 'Тестовая позиция '+str(i) in alltext
   assert 'КОНЕЦ ПРЕДЛОЖЕНИЯ' in alltext and '88 000,00' in alltext.replace('\xa0',' ').replace('\u202f',' '),alltext[-2000:]
-  # Every page that contains positions repeats the table heading.
+  # The source Word proposal has this introductory sentence on page one only.
+  assert 'следующее оборудование' in texts[0].lower(),texts[0][:1000]
+  # The table header, unlike the introductory sentence, must repeat on every page with rows.
   for text in texts:
-   if 'Тестовая позиция ' in text:assert 'оборудование и комплектация' in text.lower(),text[:1000]
+   if 'Тестовая позиция ' in text:
+    assert 'Наименование' in text and 'Количество' in text and 'Цена с НДС' in text,text[:1200]
   for pagepdf in reader.pages:
    assert abs(float(pagepdf.mediabox.width)-595.28)<2
    assert abs(float(pagepdf.mediabox.height)-841.89)<2
