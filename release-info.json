@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-template-rebuild-3",
+  "version": "2026.12.28-offer-template-rebuild-4",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-template-rebuild-4",
+      "date": "2026-12-28",
+      "notes": [
+        "Для неполной комплектации итоговая строка явно помечается как сумма только известных позиций; полная стоимость не имитируется."
+      ]
+    },
     {
       "version": "2026.12.28-offer-template-rebuild-3",
       "date": "2026-12-28",
