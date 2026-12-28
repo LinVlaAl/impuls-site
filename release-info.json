@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-price-unknown-3",
+  "version": "2026.12.28-offer-price-unknown-4",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-price-unknown-4",
+      "date": "2026-12-28",
+      "notes": [
+        "Уточнены браузерные ожидания КП по фактическому округлению цены за единицу после скидки: сумма 720,03 ₽ для тестового набора."
+      ]
+    },
     {
       "version": "2026.12.28-offer-price-unknown-3",
       "date": "2026-12-28",
