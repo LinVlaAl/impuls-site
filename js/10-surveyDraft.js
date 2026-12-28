@@ -19,7 +19,21 @@
     var sec = el.closest('.section');
     return sec.id + ':' + Array.from(sec.querySelectorAll('input, select, textarea')).indexOf(el) + ':' + el.tagName + ':' + el.type;
   });
-  var signature = keys.join('|'), defaults = fields.map(value), source = null, conflict = false, observedRaw = null, storageReady = false;
+  function initialValue(el) {
+    // Browser session restoration can run before this script. Clear to markup
+    // defaults, never to the values restored by the browser or a prior draft.
+    if (el.type === 'checkbox' || el.type === 'radio') return el.defaultChecked;
+    if (el.tagName === 'SELECT') {
+      var selected = Array.from(el.options).map(function (op) { return op.defaultSelected; });
+      if (!el.multiple && !selected.some(Boolean) && selected.length) {
+        var first = Array.from(el.options).findIndex(function (op) { return !op.disabled && !(op.parentElement.tagName === 'OPTGROUP' && op.parentElement.disabled); });
+        if (first >= 0) selected[first] = true;
+      }
+      return selected;
+    }
+    return el.defaultValue;
+  }
+  var signature = keys.join('|'), defaults = fields.map(initialValue), source = null, conflict = false, observedRaw = null, storageReady = false;
   var box = document.createElement('div');
   box.className = 'sub no-print';
   box.innerHTML = '<p class="hint">Черновик автоматически сохраняется только в этом браузере, включая контакты и комплектацию. Это не отправка заявки. На общем компьютере после работы очистите черновик. В приватном режиме сохранение может быть временным.</p><p id="surveyDraftStatus" role="status" aria-live="polite"></p><button id="surveyDraftClear" type="button">Очистить черновик и поля листа</button>';
@@ -111,4 +125,5 @@
   window.addEventListener('pageshow', checkSnapshot);
   checkSnapshot();
 })();
+
 

@@ -1,0 +1,52 @@
+--- a/tests/test_cache_rollback_browser.py
++++ b/tests/test_cache_rollback_browser.py
+@@ -21,7 +21,8 @@
+  def log_message(self,*a):pass
+  def do_GET(self):
+   path=urlsplit(self.path).path
+-  if path=='/impuls-site/sw.js':data,mime=versions[state['generation']]['sw.js'],'application/javascript'
++  if path=='/activation-observer':data,mime=b'<!doctype html><title>Activation observer</title>','text/html'
++  elif path=='/impuls-site/sw.js':data,mime=versions[state['generation']]['sw.js'],'application/javascript'
+   elif path in ['/impuls-site/','/impuls-site/index.html']:
+    if state['fail_shell']:self.send_error(503);return
+    data,mime=versions[state['generation']]['index.html'],'text/html; charset=utf-8'
+@@ -55,17 +56,26 @@
+  page.close()
+  assert other.evaluate('async()=>!!(await navigator.serviceWorker.getRegistration()).waiting')
+  other.close()
+- page=ctx.new_page();page.goto(base+'#survey',wait_until='networkidle')
++ # Observe activation from outside the worker scope; the first navigation
++ # must not accidentally become a client of the outgoing worker.
++ page=ctx.new_page();page.goto(base.replace('/impuls-site/','/activation-observer'))
++ page.wait_for_function("""async x=>{const r=await navigator.serviceWorker.getRegistration(x.base);return !!r&&!!r.active&&r.active.state==='activated'&&!r.waiting&&!r.installing&&(await caches.keys()).includes(x.key)&&!(await caches.keys()).some(k=>k.startsWith(x.prefix)&&k!==x.key);}""",arg={'base':base,'key':key_for(target),'prefix':prefix})
++ page.goto(base+'#survey',wait_until='networkidle')
+  page.wait_for_function("""async k=>{const r=await navigator.serviceWorker.getRegistration();return !!r.active&&r.active.state==='activated'&&!r.waiting&&navigator.serviceWorker.controller===r.active&&(await caches.keys()).includes(k)&&!(await caches.keys()).some(x=>x.startsWith('impuls-site:/impuls-site/:')&&x!==k);}""",arg=key_for(target))
+  assert page.evaluate(get_data)==saved
+  return page
+ def pdf_must_be_unavailable(ctx,page,phase):
+  state['fail_pdf']=True
+  try:
+-  # Browser offline plus server 503: either transport must fail; a cached 200 is never allowed.
++  # Test offline transport and reachable server 503 separately.
+   observed=page.evaluate(read_pdf)
+-  assert not observed['ok'],json.dumps({'phase':phase,'observed':observed,'cache_keys':page.evaluate('caches.keys()')})
+- finally:state['fail_pdf']=False
++  assert not observed['ok'],json.dumps({'phase':phase,'transport':'offline','observed':observed,'cache_keys':page.evaluate('caches.keys()')})
++  ctx.set_offline(False)
++  observed=page.evaluate(read_pdf)
++  assert not observed['ok'],json.dumps({'phase':phase,'transport':'http-503','observed':observed})
++ finally:
++  ctx.set_offline(True)
++  state['fail_pdf']=False
+ 
+ def offline_shell(ctx,page,saved):
+  ctx.set_offline(True)
+@@ -130,7 +140,7 @@
+     assert page.evaluate(get_data)==saved
+     assert page.locator('#surveyCartSnapshot').input_value()==snapshot
+     assert not errors,errors
+-    report['scenarios'].append({'viewport':[width,844],'persistent_restart':True,'failed_install_preserves_offline':True,'two_tabs_wait_for_activation':True,'upgrade_rejects_stale_pdf':True,'new_pdf_online_then_offline':True,'rollback_rejects_new_generation_pdf':True,'rollback_pdf_online_then_offline':True,'storage_bytes_preserved':True,'cart_snapshot_preserved':True,'neighbour_cache_preserved':True,'page_errors':errors})
++    report['scenarios'].append({'viewport':[width,844],'persistent_restart':True,'failed_install_preserves_offline':True,'two_tabs_wait_for_activation':True,'activation_observed_outside_scope':True,'pdf_offline_and_http_503_checked_separately':True,'upgrade_rejects_stale_pdf':True,'new_pdf_online_then_offline':True,'rollback_rejects_new_generation_pdf':True,'rollback_pdf_online_then_offline':True,'storage_bytes_preserved':True,'cart_snapshot_preserved':True,'neighbour_cache_preserved':True,'page_errors':errors})
+     ctx.close();print('PASS cache upgrade+rollback',width,flush=True)
+  report['passed']=True
+ except Exception as exc:

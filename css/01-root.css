@@ -67,7 +67,7 @@
     display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { height: 44px; border-radius: 8px; background: #fff; padding: 3px 8px; }
+  .brand img { width: 170px; height: auto; max-width: 100%; border-radius: 8px; background: #fff; padding: 3px 8px; }
   .brand .tm { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--accent); line-height: 1.1; }
   .brand .tm-sub { font-size: 10.5px; color: var(--muted); }
   nav.main-nav { margin-left: auto; display: flex; gap: 3px; flex-wrap: wrap; }
@@ -366,7 +366,7 @@
     /* Компактная шапка */
     .header-in { padding: 8px 14px; gap: 10px; flex-wrap: nowrap; }
     .brand { flex: 1 1 auto; min-width: 0; }
-    .brand img { height: 34px; }
+    .brand img { width: 110px; height: auto; }
     .brand .tm { font-size: 17px; }
     .brand .tm-sub { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
     #cartBtn { padding: 7px 10px; font-size: 12.5px; flex-shrink: 0; }
@@ -465,3 +465,5 @@
     #impReport .imp-big { font-size:12pt; font-weight:700; margin:2mm 0; }
     #impReport .rnote { color:#444; font-size:9pt; margin-top:6mm; }
   }
+
+body.impul-offer-open{overflow:hidden}

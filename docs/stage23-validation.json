@@ -1,0 +1,16 @@
+{
+  "stage": 23,
+  "version": "2026.12.24-stage23-local",
+  "full_acceptance_processes": 21,
+  "all_passed": true,
+  "new_unit_tests": 13,
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "github_modified": false,
+  "production_modified": false,
+  "remote_workflow_executed": false,
+  "note": "Initial release-UI run found a stale _site in the test setup; fixed by building and packaging before serving, and by reading history length dynamically."
+}
