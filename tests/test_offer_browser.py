@@ -11,8 +11,8 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
-items=[{'id':'Импульс Квант-3','base':'PodAir 003 split','units':3,'kw':3.5,'volt':220,'series':'P','opts':['Насос'],'protos':[],'note':'<img src=x onerror=alert(1)> & "тест"'}, {'id':'Импульс Струна-12','base':'HA 012','units':2,'kw':12,'volt':380,'series':'IR','opts':[],'protos':[],'note':'Без опций'}]
-admin={'orgName':'ООО «Тест»','prices':{items[0]['id']:100.01,items[1]['id']:250},'optPrices':{'Насос':0.02}}
+items=[{'id':'Импульс Квант-3','base':'PodAir 003 split','units':3,'kw':3.5,'volt':220,'series':'P','opts':['Дренажный насос'],'protos':[],'note':'<img src=x onerror=alert(1)> & "тест"'}, {'id':'Импульс Струна-12','base':'HA 012','units':2,'kw':12,'volt':380,'series':'IR','opts':[],'protos':[],'note':'Без опций'}]
+admin={'orgName':'ООО «Тест»','prices':{items[0]['id']:100.01,items[1]['id']:250},'optPrices':{'Дренажный насос':0.02}}
 report=[]
 try:
  with sync_playwright() as pw:
@@ -53,13 +53,13 @@ try:
     page.locator('#offerClose').click();assert page.locator('#offerOverlay').count()==0
     assert page.evaluate('localStorage.getItem("impul_site_cart_v1")')==saved
     # A selected option without an explicit price must make the quote incomplete.
-    page.evaluate('(a)=>{delete a.optPrices.Насос;localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
+    page.evaluate('(a)=>{delete a.optPrices.Дренажный насос;localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
     option_text=page.locator('#offerPreview').inner_text().lower()
     assert 'неполная' in option_text and 'некорректная цена опции' in option_text,option_text
     assert 'не рассчитано' in option_text,option_text
     # An explicitly configured zero price is valid and remains complete.
-    admin['optPrices']['Насос']=0
+    admin['optPrices']['Дренажный насос']=0
     page.evaluate('(a)=>localStorage.setItem("impul_site_admin_v1",JSON.stringify(a))',admin)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
     assert 'Итого:' in page.locator('#offerPreview').inner_text()
