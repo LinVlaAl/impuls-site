@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-price-unknown-8",
+  "version": "2026.12.28-offer-price-unknown-9",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-price-unknown-9",
+      "date": "2026-12-28",
+      "notes": [
+        "Исправлен синтаксис браузерного теста: ключ опции с пробелом удаляется через квадратные скобки; проверка отсутствующей цены выполняется корректно."
+      ]
+    },
     {
       "version": "2026.12.28-offer-price-unknown-8",
       "date": "2026-12-28",

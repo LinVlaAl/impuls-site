@@ -53,7 +53,7 @@ try:
     page.locator('#offerClose').click();assert page.locator('#offerOverlay').count()==0
     assert page.evaluate('localStorage.getItem("impul_site_cart_v1")')==saved
     # A selected option without an explicit price must make the quote incomplete.
-    page.evaluate('(a)=>{delete a.optPrices.Дренажный насос;localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
+    page.evaluate('(a)=>{delete a.optPrices["Дренажный насос"];localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
     option_text=page.locator('#offerPreview').inner_text().lower()
     assert 'неполная' in option_text and 'некорректная цена опции' in option_text,option_text
