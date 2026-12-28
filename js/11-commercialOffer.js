@@ -76,7 +76,7 @@
       }).join('');
       var totalLabel = m.incomplete ? 'Сумма позиций с известной ценой (неполная)' : 'Итог с НДС ' + escPdf(vat.replace(/ включён в цену/i,''));
       return '<article class="offer-document"><header class="offer-head"><div class="offer-brand"><div class="offer-brand-words"><strong>SYSTEM TECHNIK</strong><small>pure energy</small></div></div>' +
-      '<div class="offer-seller"><strong>' + escPdf(org) + '</strong><div>' + escPdf(addr) + '</div><div>' + escPdf(tel) + ' | ' + escPdf(mail) + '</div><div>' + escPdf(site) + '</div></div></header>' +
+      '<div class="offer-seller"><strong>' + escPdf(org) + '</strong><div>' + escPdf(addr) + '</div><div>' + escPdf(tel) + ' | ' + escPdf(mail) + '</div></div><div class="offer-site">' + escPdf(site) + '</div></header>' +
       '<div class="offer-recipient"><div><strong>В компанию:</strong> ' + escPdf(field('customer') || '________________________________') + '</div><div><strong>Кому:</strong> ' + escPdf(field('recipient') || '________________________________') + '</div></div>' +
       '<h1>Коммерческое предложение' + (field('number') ? ' № ' + escPdf(field('number')) : '') + ' от ' + new Date().toLocaleDateString('ru-RU') + '</h1>' +
       '<p class="offer-intro">В ответ на обращение предлагаем Вашему вниманию следующее оборудование:</p>' +

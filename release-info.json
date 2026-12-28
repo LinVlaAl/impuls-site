@@ -1,8 +1,15 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-template-rebuild-6",
+  "version": "2026.12.28-offer-template-rebuild-7",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-template-rebuild-7",
+      "date": "2026-12-28",
+      "notes": [
+        "Завершена трёхколоночная шапка КП: фирменное название, реквизиты/контакты продавца и сайт выведены в отдельные колонки, как в исходном Word."
+      ]
+    },
     {
       "version": "2026.12.28-offer-template-rebuild-6",
       "date": "2026-12-28",
