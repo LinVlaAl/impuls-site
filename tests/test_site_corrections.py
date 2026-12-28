@@ -13,7 +13,9 @@ for phrase in ['2N в одном ящике', '2N в ящике', 'Бозон �
 for phrase in ['!r.sensOk', 'r.guarKw / meta.qNeed', 'r.sensKw / meta.qs', 'var qs = qNeed * shr;', 'function surveyHasValues()', 'if (!contact)', 'window.impulPriceOf = priceOf;', 'while (c && c !== n)', 'if (!serverBase()) return;', 'guaranteed: guaranteed.toFixed(2)']:
     assert phrase in text, phrase
 assert len(re.findall(r'rel=["\x27]manifest', text)) == 1
-assert text.count('class="kvant-pdf"') == 12
+assert text.count('class="kvant-pdf"') == 4  # Model table; shared catalog uses doc-link.
+assert 'id="documentRegistry"' in text
+assert text.count('class="card doc-model"') == 29
 assert len(list((ROOT / 'brochures').glob('*.pdf'))) == 29
 start = text.index('[', text.index('var QUIZ_SETS'))
 sets, _ = json.JSONDecoder().raw_decode(text[start:])

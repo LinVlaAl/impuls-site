@@ -5,13 +5,13 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from urllib.parse import urlsplit
-import json, tempfile
+import json, tempfile, socket
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OLD=(ROOT/'tests/fixtures/sw-before-shell-versioning.js').read_bytes()
 NEW=(ROOT/'sw.js').read_bytes()
 HTML=(ROOT/'index.html').read_bytes()
-state={'generation':'old','fail_shell':False}
+state={'generation':'old','fail_shell':False,'offline':False}
 report={'environment':'controlled localhost; persistent Chromium profiles',
         'historical_worker_commit':'6d11aa25db1037024272bd9c6c48b08d6b7025d0',
         'app_base_commit':'e76cbe74ab63db94bc5bea16666ea65c6bc28353',
@@ -19,8 +19,12 @@ report={'environment':'controlled localhost; persistent Chromium profiles',
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*a): pass
  def do_GET(self):
+  if state['offline']:
+   self.close_connection=True
+   self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
   path=urlsplit(self.path).path
-  if path=='/impuls-site/sw.js': body,mime=(OLD if state['generation']=='old' else NEW),'application/javascript'
+  if path=='/observer': body,mime=b'<!doctype html><title>Migration observer</title>','text/html'
+  elif path=='/impuls-site/sw.js': body,mime=(OLD if state['generation']=='old' else NEW),'application/javascript'
   elif path in ['/impuls-site/','/impuls-site/index.html']:
    if state['fail_shell']:
     self.send_error(503);return
@@ -54,7 +58,7 @@ def launch(pw,profile,width,height):
 try:
  with sync_playwright() as pw:
   for width,height in [(390,844),(1440,900)]:
-   state.update(generation='old',fail_shell=False)
+   state.update(generation='old',fail_shell=False,offline=False)
    errors=[]
    with tempfile.TemporaryDirectory(prefix='impuls-sw-migration-') as profile:
     ctx=launch(pw,profile,width,height);page=ctx.pages[0]
@@ -91,11 +95,11 @@ try:
     assert page.evaluate(update_js)=='redundant'
     assert page.evaluate("async()=>!(await navigator.serviceWorker.getRegistration()).waiting")
     assert any(k.endswith('20261224-r1') for k in page.evaluate(cache_js))
-    ctx.set_offline(True)
+    state['offline']=True;ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
     assert page.locator('#sec-12 textarea').input_value()==marker
     assert capture(page)==saved
-    ctx.set_offline(False);state['fail_shell']=False
+    state['offline']=False;ctx.set_offline(False);state['fail_shell']=False
     # Successful replacement waits while old controlled tabs stay open.
     assert page.evaluate(update_js)=='installed'
     page.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
@@ -104,8 +108,13 @@ try:
     assert second.evaluate("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
     assert capture(second)==saved
     second.close()
+    # Observe activation outside the application's SW scope; do not create a new
+    # controlled navigation while the last old client is still being released.
+    observer=ctx.new_page();observer.goto(base.replace('/impuls-site/','/observer'))
+    observer.wait_for_function("""async scope=>{const r=await navigator.serviceWorker.getRegistration(scope);return !!r&&!!r.active&&r.active.state==='activated'&&!r.waiting&&!(await caches.keys()).some(k=>k.endsWith('20261224-r1'));}""",arg=base)
     fresh=ctx.new_page();fresh.on('pageerror',lambda e: errors.append(str(e)))
     fresh.goto(base+'#survey',wait_until='networkidle')
+    observer.close()
     fresh.wait_for_function("""async()=>{const r=await navigator.serviceWorker.getRegistration();return !!r.active&&r.active.state==='activated'&&navigator.serviceWorker.controller===r.active&&!r.waiting&&!(await caches.keys()).some(k=>k.endsWith('20261224-r1'));}""")
     assert capture(fresh)==saved
     assert fresh.locator('#surveyCartSnapshot').input_value()==snapshot
@@ -118,7 +127,7 @@ try:
     obsolete=[k for k in caches if k.startswith('impuls-site:') and ':shell-' not in k]
     # Old PDFs are not inherited by the new current generation.
     assert not any('/brochures/' in u for u in caches[own[0]]),caches
-    ctx.set_offline(True)
+    state['offline']=True;ctx.set_offline(True)
     for rel in ['index.html#survey','#survey','?migration=10#survey']:
      fresh.goto(base+rel,wait_until='domcontentloaded')
      assert capture(fresh)==saved
@@ -126,18 +135,18 @@ try:
      assert fresh.locator('#sec-12 textarea').input_value()==marker
     assert fresh.evaluate("async()=>{try{await fetch('brochures/impuls_ir25_brochure.pdf');return false;}catch(e){return true;}}"), 'New worker must not read old-generation PDF'
     # Re-open PDF online after migration; then it is available offline again.
-    ctx.set_offline(False)
+    state['offline']=False;ctx.set_offline(False)
     fresh.evaluate("async()=>{const r=await fetch('brochures/impuls_ir25_brochure.pdf');await r.arrayBuffer();}")
     fresh.wait_for_function("""async()=>{const k=(await caches.keys()).find(k=>k.includes(':shell-'));return !!(await(await caches.open(k)).match(new URL('brochures/impuls_ir25_brochure.pdf',location.href)));}""")
-    ctx.set_offline(True)
+    state['offline']=True;ctx.set_offline(True)
     assert fresh.evaluate("async()=>{const r=await fetch('brochures/impuls_ir25_brochure.pdf');return (await r.text()).slice(0,5);}")=='%PDF-'
     assert not errors,errors
-    report['scenarios'].append({'viewport':[width,height],'persistent_profile_restart':True,'failed_install_keeps_old_worker_and_offline_draft':True,'two_tabs_wait_for_release':True,'last_tab_close_activates_update':True,'draft_cart_snapshot_byte_preserved':True,'neighbour_cache_preserved':True,'offline_root_index_query':True,'old_pdf_absent_from_current_generation':True,'old_pdf_not_used_as_fallback':True,'obsolete_cache_keys_after_inflight_requests':obsolete,'revisited_pdf_offline':True,'page_errors':errors})
+    report['scenarios'].append({'viewport':[width,height],'persistent_profile_restart':True,'failed_install_keeps_old_worker_and_offline_draft':True,'two_tabs_wait_for_release':True,'last_tab_close_activates_update':True,'activation_observed_outside_scope':True,'server_network_also_disabled_offline':True,'draft_cart_snapshot_byte_preserved':True,'neighbour_cache_preserved':True,'offline_root_index_query':True,'old_pdf_absent_from_current_generation':True,'old_pdf_not_used_as_fallback':True,'obsolete_cache_keys_after_inflight_requests':obsolete,'revisited_pdf_offline':True,'page_errors':errors})
     ctx.close();print('PASS migration',width,height,flush=True)
  report['passed']=True
 except Exception as exc:
  report['passed']=False;report['error']=repr(exc);raise
 finally:
  server.shutdown()
- (ROOT/'docs/stage10-migration.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+ (ROOT/'artifacts/migration-handover/results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
  print(json.dumps(report,ensure_ascii=False,indent=2))
