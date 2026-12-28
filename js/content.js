@@ -1,5 +1,0 @@
-(function(){'use strict';
-function filter(){var series=document.getElementById('docSeries'),search=document.getElementById('docSearch');if(!series||!search)return;var q=search.value.trim().toLocaleLowerCase('ru'),n=0;document.querySelectorAll('.doc-model').forEach(function(card){var visible=(!series.value||card.dataset.docSeries===series.value)&&(!q||card.dataset.docName.indexOf(q)!==-1);card.hidden=!visible;if(visible)n++;});document.getElementById('docResults').textContent=n?'Найдено моделей: '+n:'Модели не найдены. Измените поиск или серию.';}
-['docSeries','docSearch'].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',filter);el.addEventListener('change',filter);}});filter();
-document.addEventListener('click',function(e){var a=e.target.closest('[data-journal-target]');if(!a)return;var target=document.getElementById(a.dataset.journalTarget);if(!target)return;e.preventDefault();location.hash='journal';requestAnimationFrame(function(){requestAnimationFrame(function(){var h=target.querySelector('h2');h.focus({preventScroll:true});h.scrollIntoView({block:'start'});});});});
-})();
