@@ -27,6 +27,11 @@ def validate_part(name, text):
         sub('Условия выходят за доп. диапазоны всех классов A1–A4 — вне допусков ASHRAE TC 9.9.', 'Температура или RH вне диапазонов таблицы A1–A4.')
         sub('По ASHRAE TC 9.9 (Thermal Guidelines, 5-е изд.): доп. диапазоны краткосрочной эксплуатации. Рекомендуемые рабочие — уже.', 'Предварительное сравнение только по t/RH из таблицы сайта, не заключение о соответствии ASHRAE. Точка росы, высота площадки, редакция требований и ограничения изготовителя здесь не проверяются. Рекомендуемые и допустимые диапазоны различаются.')
     if name == 'js/09-quizShufflePick.js':
-        sub('if (!(n > 1)) return Math.floor(Math.random() * n);', 'if (!(n > 1)) return 0;\n  if (cur < 0 || cur >= n) return Math.floor(Math.random() * n);')
-        sub('Буклеты — «сейлз-инструмент»: 8 полос A4 по каждой модели, можно направлять клиенту без доработок. Сборник по Струне (48 стр.) — по запросу info@sstmk.ru.', 'На сайте доступны двухстраничные PDF по моделям. Для подтверждённых паспортных данных и проектного подбора обращайтесь к инженеру: info@sstmk.ru.')
+        required = [
+            'var n = QUIZ_SETS.length, cur = QUIZ_STATE.si, candidates = [];',
+            'if (i !== cur) candidates.push(i);',
+            'return candidates[Math.floor(Math.random() * candidates.length)];'
+        ]
+        if any(text.count(anchor) != 1 for anchor in required):
+            raise ValueError(f'{name}: unbiased variant-selection logic is missing or duplicated')
     return text
