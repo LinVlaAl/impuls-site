@@ -99,7 +99,7 @@
       wrap.querySelector('#offerStatus').textContent = m ? (m.incomplete ? 'Внимание: стоимость неполная. Неизвестные цены не приравниваются к нулю.' : 'Расчёт готов. Цены показаны в формате образца; НДС отдельно не начисляется.') : 'Проверьте скидку (0–100%) и допустимый диапазон сумм.';
       wrap.querySelector('#offerPrint').disabled = !m;
       wrap.querySelector('#offerDownload').disabled = !m;
-      wrap.querySelector('#offerPreview').innerHTML = m ? '<style>#offerPreview .offer-document{padding:12px;max-width:none}#offerPreview .offer-table{table-layout:fixed;width:100%}#offerPreview .offer-table th,#offerPreview .offer-table td{white-space:normal;overflow-wrap:anywhere;word-break:break-word}#offerPreview .offer-requisites{margin-left:0}#offerPreview .offer-sign{margin-top:45px}</style>'+article(m) : '';
+      wrap.querySelector('#offerPreview').innerHTML = m ? '<style>#offerPreview .offer-document{padding:12px;max-width:none}#offerPreview .offer-table{table-layout:fixed;width:100%;min-width:0}#offerPreview .offer-table th,#offerPreview .offer-table td{white-space:normal;overflow-wrap:anywhere;word-break:break-word}#offerPreview .offer-requisites{margin-left:0;grid-template-columns:repeat(2,minmax(0,1fr))}#offerPreview .offer-requisites span,#offerPreview .offer-seller,#offerPreview .offer-site,#offerPreview .offer-sign{min-width:0;overflow-wrap:anywhere;word-break:break-word}#offerPreview .offer-sign{margin-top:45px}</style>'+article(m) : '';
       return m;
     }
     wrap.querySelector('.offer-fields').addEventListener('input',refresh);
