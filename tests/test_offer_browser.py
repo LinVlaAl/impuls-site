@@ -52,6 +52,19 @@ try:
     assert '720,09' in page.frame_locator('#offerPrintFrame').locator('body').inner_text()
     page.locator('#offerClose').click();assert page.locator('#offerOverlay').count()==0
     assert page.evaluate('localStorage.getItem("impul_site_cart_v1")')==saved
+    # A selected option without an explicit price must make the quote incomplete.
+    page.evaluate('(a)=>{delete a.optPrices.Насос;localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
+    page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
+    option_text=page.locator('#offerPreview').inner_text().lower()
+    assert 'неполная' in option_text and 'некорректная цена опции' in option_text,option_text
+    assert 'не рассчитано' in option_text,option_text
+    # An explicitly configured zero price is valid and remains complete.
+    admin['optPrices']['Насос']=0
+    page.evaluate('(a)=>localStorage.setItem("impul_site_admin_v1",JSON.stringify(a))',admin)
+    page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()
+    assert 'Итого:' in page.locator('#offerPreview').inner_text()
+    assert 'неполная' not in page.locator('#offerPreview').inner_text().lower()
+    page.locator('#offerClose').click();page.locator('#cartClose').click()
     # Missing base price must not appear as a complete offer.
     page.evaluate('(a)=>{delete a.prices[Object.keys(a.prices)[1]];localStorage.setItem("impul_site_admin_v1",JSON.stringify(a));}',admin)
     page.reload(wait_until='networkidle');page.locator('#cartBtn').click();page.locator('#cartOffer').click()

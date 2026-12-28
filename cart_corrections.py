@@ -1,5 +1,5 @@
 """Единая модель стоимости корзины: интерфейс, TXT, CSV."""
-HELPER = r'''  // Единый расчёт корзины для интерфейса, TXT и CSV. Пустая цена опции: без доплаты.
+HELPER = r'''  // Единый расчёт корзины для интерфейса, TXT и CSV. Неизвестная цена опции делает сумму неполной.
   window.impulCartQuote = function (items, getPrice, optPrices) {
     function price(v) {
       if (v == null || typeof v === 'boolean' || String(v).trim() === '') return null;
@@ -11,7 +11,7 @@ HELPER = r'''  // Единый расчёт корзины для интерфе
       (it.opts || []).concat(it.protos || []).forEach(function (key) {
         var raw = optPrices[key], n = price(raw);
         if (n != null) options += n;
-        else if (raw != null && String(raw).trim() !== '') bad.push(key);
+        else bad.push(key);
       });
       var error = !Number.isSafeInteger(qty) || qty < 1 ? 'Количество: требуется целое число от 1 в безопасном диапазоне.' : '';
       var complete = base != null && !bad.length && !error;
