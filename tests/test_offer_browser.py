@@ -24,6 +24,8 @@ try:
     page.goto(base,wait_until='networkidle')
     page.evaluate('(x)=>{localStorage.setItem("impul_site_cart_v1",JSON.stringify(x.items));localStorage.setItem("impul_site_admin_v1",JSON.stringify(x.admin));}',{'items':items,'admin':admin})
     page.reload(wait_until='networkidle');saved=page.evaluate('localStorage.getItem("impul_site_cart_v1")')
+    diagnostic=page.evaluate('''() => {const a=JSON.parse(localStorage.getItem("impul_site_admin_v1"));const c=JSON.parse(localStorage.getItem("impul_site_cart_v1"));return {optPrices:a.optPrices,selected:c[0].opts,direct:window.impulCartQuote(c,id=>a.prices[id],a.optPrices).rows[0]};}''')
+    assert diagnostic['direct']['options']==0.02,diagnostic
     page.locator('#cartBtn').click();page.locator('#cartOffer').click()
     page.locator('#offer-customer').fill('<script>window.pwned=1</script> «Заказчик»')
     page.locator('#offer-project').fill('Серверная А')
