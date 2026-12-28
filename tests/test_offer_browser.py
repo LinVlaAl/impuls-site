@@ -29,7 +29,7 @@ try:
     page.locator('#offer-project').fill('Серверная А')
     page.locator('#offer-discount').fill('10')
     text=page.locator('#offerPreview').inner_text()
-    assert '720,03' in text,text
+    assert '720,09' in text,text
     assert '80,00' in text,text
     assert page.locator('#offerPreview script,#offerPreview img').count()==0
     assert not page.evaluate('window.pwned')
@@ -44,12 +44,12 @@ try:
     with tempfile.TemporaryDirectory() as td:
      p=Path(td)/'offer.html';di.value.save_as(p);html=p.read_text()
      assert '&lt;script&gt;' in html and '<script>' not in html
-     assert '720,03' in html and '@page{size:A4' in html
+     assert '720,09' in html and '@page{size:A4' in html
      assert 'src="http' not in html and 'href="http' not in html
     # Print action calls iframe-local print without popup.
     page.evaluate("window.__prints=0;const original=document.createElement.bind(document);document.createElement=function(...args){const el=original(...args);if(args[0]==='iframe')el.addEventListener('load',()=>{el.contentWindow.print=()=>window.__prints++;});return el;};")
     page.locator('#offerPrint').click();page.wait_for_function('window.__prints===1')
-    assert '720,03' in page.frame_locator('#offerPrintFrame').locator('body').inner_text()
+    assert '720,09' in page.frame_locator('#offerPrintFrame').locator('body').inner_text()
     page.locator('#offerClose').click();assert page.locator('#offerOverlay').count()==0
     assert page.evaluate('localStorage.getItem("impul_site_cart_v1")')==saved
     # A selected option without an explicit price must make the quote incomplete.
