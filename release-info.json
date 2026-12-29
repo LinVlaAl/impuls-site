@@ -1,8 +1,16 @@
 {
   "schema": 1,
-  "version": "2026.12.28-offer-template-rebuild-11",
+  "version": "2026.12.28-offer-template-rebuild-12",
   "channel": "candidate",
   "history": [
+    {
+      "version": "2026.12.28-offer-template-rebuild-12",
+      "date": "2026-12-29",
+      "notes": [
+        "Исправлена адаптивная ширина встроенного оригинального логотипа в предпросмотре коммерческого предложения.",
+        "Полный браузерный acceptance gate пройден; выпуск отделён от предыдущего кандидата для сохранения архива без конфликта версий."
+      ]
+    },
     {
       "version": "2026.12.28-offer-template-rebuild-11",
       "date": "2026-12-28",
