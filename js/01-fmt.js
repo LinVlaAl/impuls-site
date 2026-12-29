@@ -446,7 +446,11 @@
     var res = document.getElementById('selResult');
     var warns = [];
     res.style.display = '';
-    var q = Number(document.getElementById('selLoad').value);
+    function readNumber(id) {
+      var raw = document.getElementById(id).value.trim();
+      return raw === '' ? NaN : Number(raw);
+    }
+    var q = readNumber('selLoad');
     var rowsEl = document.getElementById('selRows');
     var bestEl = document.getElementById('selBest');
     var reqEl = document.getElementById('selReq');
@@ -457,11 +461,11 @@
     lastSelMeta = null;
     lastSelMarks = null;
     document.getElementById('selPdfBtn').style.display = 'none';
-    var shr = Number(document.getElementById('selShr').value);
-    var temp = Number(document.getElementById('selTemp').value);
-    var hum = Number(document.getElementById('selHum').value);
-    var marginPct = Number(document.getElementById('selMargin').value);
-    var dt = Number(document.getElementById('selDt').value);
+    var shr = readNumber('selShr');
+    var temp = readNumber('selTemp');
+    var hum = readNumber('selHum');
+    var marginPct = readNumber('selMargin');
+    var dt = readNumber('selDt');
     var invalid = [];
     if (!isFinite(q) || q <= 0) invalid.push('тепловая нагрузка — укажите значение больше 0 кВт');
     if (!isFinite(shr) || shr <= 0 || shr > 1) invalid.push('явная доля тепла — значение должно быть больше 0 и не более 1');

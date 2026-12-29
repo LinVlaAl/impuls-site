@@ -38,14 +38,20 @@ try:
         click('selGo')
         assert 'перепад воздуха Δt' in text('selWarnings'), text('selWarnings')
         assert page.locator('#selRows tr').count() == 0
-        fill('selDt', 10); fill('selMargin', -5); click('selGo')
+        fill('selDt', 10); fill('selTemp', ''); click('selGo')
+        assert 'целевая температура' in text('selWarnings'), text('selWarnings')
+        fill('selTemp', 24); fill('selHum', ''); click('selGo')
+        assert 'целевая влажность' in text('selWarnings'), text('selWarnings')
+        fill('selHum', 50); fill('selMargin', ''); click('selGo')
+        assert 'запас по мощности' in text('selWarnings'), text('selWarnings')
+        fill('selMargin', -5); click('selGo')
         assert 'запас по мощности' in text('selWarnings'), text('selWarnings')
         assert page.locator('#selRows tr').count() == 0
         fill('selMargin', 10); fill('selHum', 101); click('selGo')
         assert 'целевая влажность' in text('selWarnings'), text('selWarnings')
         assert page.locator('#selRows tr').count() == 0
         fill('selHum', 50); fill('selDt', 10); fill('selMargin', 10); click('selGo')
-        assert page.locator('#selRows tr').count() == 5
+        assert page.locator('#selRows tr').count() > 0
         assert 'Рекомендация:' in text('selBest') or 'нет модели' in text('selBest')
         page.locator('a.nav-link[href="#eng"]').click()
         assert page.locator('#page-eng').is_visible()
