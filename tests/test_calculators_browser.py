@@ -32,6 +32,7 @@ try:
         def numbers(id):
             return [float(s.replace(',', '.')) for s in re.findall(r'[-−]?\d+(?:[.,]\d+)?', text(id).replace('\xa0', '').replace('\u202f', ''))]
         page.locator('a.nav-link[href="#select"]').click()
+        page.wait_for_function("() => location.hash === '#select' && !document.querySelector('#page-select').hidden")
         assert page.locator('#page-select').is_visible()
         fill('selLoad', 45)
         fill('selDt', '')
@@ -54,6 +55,7 @@ try:
         assert page.locator('#selRows tr').count() > 0
         assert 'Рекомендация:' in text('selBest') or 'нет модели' in text('selBest')
         page.locator('a.nav-link[href="#eng"]').click()
+        page.wait_for_function("() => location.hash === '#eng' && !document.querySelector('#page-eng').hidden")
         assert page.locator('#page-eng').is_visible()
         fill('engKvsQ', 10); fill('engKvsK', 10); click('engKvsGoK')
         assert '100 кПа' in text('engKvsOut'), text('engKvsOut')
