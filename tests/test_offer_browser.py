@@ -43,7 +43,8 @@ try:
     assert page.locator('#offerPreview script').count()==0
     assert page.locator('#offerPreview img').count()==1
     assert not page.evaluate('window.pwned')
-    assert page.locator('#offerPreview').evaluate('e=>e.scrollWidth-e.clientWidth')<=1
+    overflow=page.locator('#offerPreview').evaluate("""e=>({client:e.clientWidth,scroll:e.scrollWidth,rect:e.getBoundingClientRect().toJSON(),offenders:[...e.querySelectorAll('*')].map(x=>({tag:x.tagName,cls:typeof x.className==='string'?x.className:'',id:x.id,scroll:x.scrollWidth,client:x.clientWidth,rect:x.getBoundingClientRect().toJSON(),text:(x.innerText||'').slice(0,100)})).filter(x=>x.rect.right>e.getBoundingClientRect().right+1||x.rect.left<e.getBoundingClientRect().left-1).slice(0,12)})""")
+    assert overflow['scroll']-overflow['client']<=1, {'browser':name,'width':width,'overflow':overflow}
     assert page.evaluate('document.documentElement.scrollWidth-innerWidth')<=1
     page.locator('#offer-discount').fill('100');assert not page.locator('#offerDownload').is_disabled();assert '0,00' in page.locator('#offerPreview .offer-total-row strong').inner_text()
     page.locator('#offer-discount').fill('-1');assert page.locator('#offerDownload').is_disabled()
