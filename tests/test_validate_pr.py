@@ -17,7 +17,7 @@ class RunnerTests(unittest.TestCase):
             (root / 'scripts').mkdir()
             (root / 'tests').mkdir()
             shutil.copyfile(RUNNER, root / 'scripts' / 'validate_pr.py')
-            names = ['site_corrections', 'survey_defaults_browser', 'survey_conflicts_browser', 'survey_draft_browser', 'survey_journey_browser', 'content_pipeline', 'content_browser', 'offer_browser', 'offer_print', 'cache_activation_navigation_browser', 'worker_upgrade_browser']
+            names = ['site_corrections', 'survey_defaults_browser', 'survey_conflicts_browser', 'survey_draft_browser', 'survey_journey_browser', 'content_pipeline', 'content_browser', 'offer_browser', 'offer_print', 'cache_activation_navigation_browser', 'worker_upgrade_browser', 'mobile_cards_browser']
             names += [n + '_browser' for n in ['calculators','psychrometrics','hydronics','pipes','humidity','energy','pump','valve','offline','cache_rollback']]
             names += ['ci_release','fetch_previous','verify_publication','release_metadata','release','prepare_pages','release_metadata_browser']
             for name in names:
@@ -48,8 +48,8 @@ class RunnerTests(unittest.TestCase):
     def test_full_suite_deduplicates_browsers(self):
         p, rows = self.run_fixture(extra=['--suite','full','--browsers','chromium','firefox','webkit','chromium'])
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertEqual(len(rows), 30)
-        self.assertEqual(len({r['name'] for r in rows}), 30)
+        self.assertEqual(len(rows), 31)
+        self.assertEqual(len({r['name'] for r in rows}), 31)
 
     def test_build_failure_stops_browser_tests(self):
         p, rows = self.run_fixture(source='raise SystemExit(7)', extra=['--suite','full'])
