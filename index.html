@@ -130,6 +130,7 @@
   .btn-ghost:hover { background: rgba(255,255,255,.14); border-color: #fff; }
   .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card { min-width: 0; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 18px 20px; box-shadow: var(--shadow-sm);
@@ -380,6 +381,8 @@
     .grid-4 { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 720px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .card p { min-width: 0; overflow-wrap: anywhere; }
     .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     /* Компактная шапка */
     .header-in { padding: 8px 14px; gap: 10px; flex-wrap: nowrap; }

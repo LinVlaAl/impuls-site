@@ -29,6 +29,7 @@ def main():
     cases += [('defaults-' + browser, 'tests/test_survey_defaults_browser.py', browser) for browser in dict.fromkeys(args.browsers)]
     cases += [(name, 'tests/test_survey_' + name + '_browser.py', 'chromium') for name in ['conflicts', 'draft', 'journey']]
     if args.suite == 'full':
+        cases += [('mobile-cards', 'tests/test_mobile_cards_browser.py', 'chromium')]
         cases += [('content-unit', 'tests/test_content_pipeline.py', None), ('content-browser', 'tests/test_content_browser.py', None)]
         cases += [('commercial-offer', 'tests/test_offer_browser.py', None), ('commercial-offer-print', 'tests/test_offer_print.py', None)]
         cases += [('ci-release', 'tests/test_ci_release.py', None)]
