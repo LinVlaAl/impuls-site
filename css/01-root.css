@@ -363,7 +363,7 @@
     .grid-3 { grid-template-columns: 1fr 1fr; }
     .grid-4 { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .cards { grid-template-columns: minmax(0, 1fr); }
     .card p { min-width: 0; overflow-wrap: anywhere; }
     .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
