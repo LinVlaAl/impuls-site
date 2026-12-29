@@ -176,6 +176,7 @@
   @media print { .series-photos { break-inside: avoid; } }
   @media (max-width: 720px) { .table-wrap > table.tbl-wide { min-width: 760px; } }
   @media print { .table-wrap > table.tbl-wide { min-width: 0; } }
+  @media (max-width: 720px) { .selection-results-table { min-width: 1120px; } .selection-results-scroll { max-width: 100%; } }
   /* Таблицы: обёртка для горизонтальной прокрутки на мобильных */
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; -webkit-overflow-scrolling: touch; }
   .table-wrap > table { margin-top: 0; border: none; }
@@ -1111,10 +1112,12 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     <h2>Результат подбора</h2>
     <div id="selWarnings"></div>
     <p class="hint" id="selReq"></p>
-    <table>
-      <thead><tr><th>Модель</th><th>База</th><th>Холод, кВт</th><th>Блоков, шт</th><th>Σ холод, кВт (уст. / гарант.)</th><th>Воздух м³/ч: треб. / гарант.</th><th>Цена/блок, ₽</th><th>Σ цена, ₽</th><th>Питание</th><th>Статус</th><th>Корзина</th></tr></thead>
-      <tbody id="selRows"></tbody>
-    </table>
+    <div class="table-wrap selection-results-scroll" role="region" aria-label="Результаты подбора моделей" tabindex="0">
+      <table class="selection-results-table">
+        <thead><tr><th>Модель</th><th>База</th><th>Холод, кВт</th><th>Блоков, шт</th><th>Σ холод, кВт (уст. / гарант.)</th><th>Воздух м³/ч: треб. / гарант.</th><th>Цена/блок, ₽</th><th>Σ цена, ₽</th><th>Питание</th><th>Статус</th><th>Корзина</th></tr></thead>
+        <tbody id="selRows"></tbody>
+      </table>
+    </div>
     <p class="hint" id="selBest"></p>
     <p class="hint">Односистемные модели серии Бозон — Бозон-25…Бозон-60; двухсистемные (два независимых контура в одном корпусе) — Бозон-65…Бозон-120, они служат также для частичного резервирования внутри одного корпуса. Конфигурацию подтверждает поставщик.</p>
   </div>

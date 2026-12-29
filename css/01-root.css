@@ -159,6 +159,7 @@
   @media print { .series-photos { break-inside: avoid; } }
   @media (max-width: 720px) { .table-wrap > table.tbl-wide { min-width: 760px; } }
   @media print { .table-wrap > table.tbl-wide { min-width: 0; } }
+  @media (max-width: 720px) { .selection-results-table { min-width: 1120px; } .selection-results-scroll { max-width: 100%; } }
   /* Таблицы: обёртка для горизонтальной прокрутки на мобильных */
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; -webkit-overflow-scrolling: touch; }
   .table-wrap > table { margin-top: 0; border: none; }
