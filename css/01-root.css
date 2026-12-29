@@ -364,7 +364,7 @@
     .grid-4 { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 760px) {
-    .cards { grid-template-columns: minmax(0, 1fr); }
+    .cards, #page-products .cards { grid-template-columns: minmax(0, 1fr) !important; }
     .card p { min-width: 0; overflow-wrap: anywhere; }
     .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     /* Компактная шапка */
