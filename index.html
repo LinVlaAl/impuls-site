@@ -3087,7 +3087,7 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     var res = document.getElementById('selResult');
     var warns = [];
     res.style.display = '';
-    var q = parseFloat(document.getElementById('selLoad').value);
+    var q = Number(document.getElementById('selLoad').value);
     var rowsEl = document.getElementById('selRows');
     var bestEl = document.getElementById('selBest');
     var reqEl = document.getElementById('selReq');
@@ -3098,18 +3098,27 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     lastSelMeta = null;
     lastSelMarks = null;
     document.getElementById('selPdfBtn').style.display = 'none';
-    if (!(q > 0)) {
-      warnEl.innerHTML = '<div class="warn">Укажите тепловую нагрузку в кВт — это главный параметр подбора.</div>';
+    var shr = Number(document.getElementById('selShr').value);
+    var temp = Number(document.getElementById('selTemp').value);
+    var hum = Number(document.getElementById('selHum').value);
+    var marginPct = Number(document.getElementById('selMargin').value);
+    var dt = Number(document.getElementById('selDt').value);
+    var invalid = [];
+    if (!isFinite(q) || q <= 0) invalid.push('тепловая нагрузка — укажите значение больше 0 кВт');
+    if (!isFinite(shr) || shr <= 0 || shr > 1) invalid.push('явная доля тепла — значение должно быть больше 0 и не более 1');
+    if (!isFinite(temp)) invalid.push('целевая температура — укажите число в °C');
+    if (!isFinite(hum) || hum < 0 || hum > 100) invalid.push('целевая влажность — допустимо от 0 до 100 % RH');
+    if (!isFinite(marginPct) || marginPct < 0) invalid.push('запас по мощности — укажите неотрицательное число');
+    if (!isFinite(dt) || dt < 3 || dt > 16) invalid.push('перепад воздуха Δt — допустимо от 3 до 16 K');
+    if (invalid.length) {
+      warnEl.innerHTML = '<div class="warn">Расчёт не выполнен. Проверьте поля: ' + invalid.join('; ') + '.</div>';
       rowsEl.innerHTML = ''; reqEl.textContent = ''; bestEl.textContent = '';
       return;
     }
     var placement = document.getElementById('selPlacement').value;
-    var shr = parseFloat(document.getElementById('selShr').value);
     var red = document.getElementById('selRed').value;
-    var temp = parseFloat(document.getElementById('selTemp').value);
     var volt = document.getElementById('selVolt').value;
-    var margin = 1 + (parseFloat(document.getElementById('selMargin').value) || 0) / 100;
-    var dt = parseFloat(document.getElementById('selDt').value) || 10;
+    var margin = 1 + marginPct / 100;
     var qNeed = q * margin;
     var qs = qNeed * shr;
     var airReq = qs * 2982 / dt;
@@ -3191,7 +3200,7 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     }).join('');
 
     lastSelRows = rows;
-    lastSelMeta = { load: q, qNeed: qNeed, qs: qs, airReq: airReq, red: red, placement: placement, shr: shr, temp: temp, hum: parseFloat(document.getElementById('selHum').value) || 50, margin: Math.round((margin - 1) * 100), dt: dt, volt: volt, series: series, filters: selFilters };
+    lastSelMeta = { load: q, qNeed: qNeed, qs: qs, airReq: airReq, red: red, placement: placement, shr: shr, temp: temp, hum: hum, margin: Math.round((margin - 1) * 100), dt: dt, volt: volt, series: series, filters: selFilters };
     document.getElementById('selPdfBtn').style.display = '';
 
     warnEl.innerHTML = warns.map(function (w) { return '<div class="warn">' + w + '</div>'; }).join('');

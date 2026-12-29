@@ -31,6 +31,24 @@ try:
             return page.locator('#' + id).text_content()
         def numbers(id):
             return [float(s.replace(',', '.')) for s in re.findall(r'[-−]?\d+(?:[.,]\d+)?', text(id).replace('\xa0', '').replace('\u202f', ''))]
+        page.locator('a.nav-link[href="#select"]').click()
+        assert page.locator('#page-select').is_visible()
+        fill('selLoad', 45)
+        fill('selDt', '')
+        click('selGo')
+        assert 'перепад воздуха Δt' in text('selWarnings'), text('selWarnings')
+        assert page.locator('#selRows tr').count() == 0
+        fill('selDt', 10); fill('selMargin', -5); click('selGo')
+        assert 'запас по мощности' in text('selWarnings'), text('selWarnings')
+        assert page.locator('#selRows tr').count() == 0
+        fill('selMargin', 10); fill('selHum', 101); click('selGo')
+        assert 'целевая влажность' in text('selWarnings'), text('selWarnings')
+        assert page.locator('#selRows tr').count() == 0
+        fill('selHum', 50); fill('selDt', 10); fill('selMargin', 10); click('selGo')
+        assert page.locator('#selRows tr').count() == 5
+        assert 'Рекомендация:' in text('selBest') or 'нет модели' in text('selBest')
+        page.locator('a.nav-link[href="#eng"]').click()
+        assert page.locator('#page-eng').is_visible()
         fill('engKvsQ', 10); fill('engKvsK', 10); click('engKvsGoK')
         assert '100 кПа' in text('engKvsOut'), text('engKvsOut')
         fill('engKvsQ', 1000); fill('engKvsDp', 0.1); click('engKvsGoQ')
