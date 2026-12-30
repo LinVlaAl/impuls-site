@@ -31,6 +31,7 @@ try:
     page.locator('#docSearch').fill('')
     for route in ['home','products','usecases','select','eng','training','survey','norms','downloads','journal','contacts']:
      page.locator('.nav-link[href="#'+route+'"]').click()
+     page.wait_for_url("**/#"+route)
      page.wait_for_function("route => Array.from(document.querySelectorAll('.site-page')).every(p => p.hidden === (p.id !== 'page-' + route))", arg=route)
      if route=='products':assert page.locator('#brochures .card').count()==4
      assert page.locator('#quiz-001').count()==1
