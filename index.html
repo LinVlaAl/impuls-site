@@ -2625,10 +2625,12 @@ body:has(#page-training:not([hidden])) #quiz-001{display:block!important}
   function fmtRub(v) { return Math.round(v).toLocaleString('ru-RU') + ' ₽'; }
 
   /* ---------- Навигация ---------- */
-  function route() {
-    var id = (location.hash || '#home').slice(1);
+  function route(requestedId) {
+    var id = requestedId || (location.hash || '#home').slice(1);
     if (!document.getElementById('page-' + id)) id = 'home';
     document.querySelectorAll('.site-page').forEach(function (p) { p.hidden = (p.id !== 'page-' + id); });
+    var quiz = document.getElementById('quiz-001');
+    if (quiz) quiz.hidden = (id !== 'training');
     document.documentElement.setAttribute('data-page', id);
     document.querySelectorAll('.nav-link').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('href') === '#' + id);
@@ -2644,8 +2646,8 @@ body:has(#page-training:not([hidden])) #quiz-001{display:block!important}
     if (!link) return;
     e.preventDefault();
     var nextHash = link.getAttribute('href');
-    if (location.hash === nextHash) route();
-    else location.hash = nextHash;
+    route(nextHash.slice(1));
+    if (location.hash !== nextHash) location.hash = nextHash;
   }, true);
   route();
 
