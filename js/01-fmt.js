@@ -602,7 +602,7 @@
       '<tr><th>Требуемый расход воздуха</th><td>' + Math.round(meta.airReq) + ' м³/ч при Δt = ' + meta.dt + ' K</td></tr>' +
       (meta.filters ? '<tr><th>Дополнительные фильтры</th><td>' + escPdf(meta.filters) + '</td></tr>' : '') +
       '</tbody></table>';
-    var plainStatus = function (r) { return !r.voltOk ? '✗ не подходит по питанию' : r.airOk ? '✓ подходит' : '⚠ расход воздуха ниже требуемого'; };
+    var plainStatus = function (r) { return !r.voltOk ? '✗ не подходит по питанию' : !r.kwOk ? '✗ недостаточная холодопроизводительность' : !r.sensOk ? '⚠ недостаточная явная холодопроизводительность (SHR)' : !r.airOk ? '⚠ расход воздуха ниже требуемого' : '✓ подходит'; };
     lastSelRows.forEach(function (r, idx) {
       html += '<h2>' + (idx + 1) + '. ' + escPdf(r.m.id) + ' (база  ' + escPdf(r.m.base) + ')</h2>' +
         '<table><tbody>' +
