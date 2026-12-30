@@ -35,7 +35,8 @@ try:
      page.wait_for_function("route => Array.from(document.querySelectorAll('.site-page')).every(p => p.hidden === (p.id !== 'page-' + route))", arg=route)
      if route=='products':assert page.locator('#brochures .card').count()==4
      assert page.locator('#quiz-001').count()==1
-     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, page.locator('#quiz-001').evaluate('(el) => getComputedStyle(el).display'), page.locator('#page-training').get_attribute('hidden'))
+     quiz_state=page.locator('#quiz-001').evaluate("el => ({hidden:el.hidden, inline:el.style.cssText, display:getComputedStyle(el).display, route:document.documentElement.getAttribute('data-page'), parent:el.parentElement.tagName, parentClass:el.parentElement.className})")
+     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, quiz_state, page.locator('#page-training').get_attribute('hidden'))
      if route=='journal':
       assert page.locator('.journal-article').count()==3
       page.locator('[data-journal-target]').last.click()
