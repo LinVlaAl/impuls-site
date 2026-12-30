@@ -6510,9 +6510,11 @@ window.__impulTest = {
 (function () {
   var page = document.getElementById("page-training");
   var template = document.getElementById("training-quiz-template");
+  document.documentElement.setAttribute("data-quiz-mount", "page:" + !!page + ";template:" + !!template + ";content:" + !!(template && template.content));
   if (!page || !template || !template.content) return;
   page.appendChild(template.content);
   var quiz = document.getElementById("quiz-001");
+  document.documentElement.setAttribute("data-quiz-mount", "mounted:" + !!(quiz && page.contains(quiz)));
   if (quiz) quiz.hidden = (location.hash || "#home") !== "#training";
 })();
 </script>
