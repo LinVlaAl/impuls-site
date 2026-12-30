@@ -2631,6 +2631,10 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  /* Keep the self-check inside the training page even if malformed surrounding markup causes browser foster-parenting. */
+  var trainingPage = document.getElementById('page-training');
+  var trainingQuiz = document.getElementById('quiz-001');
+  if (trainingPage && trainingQuiz && !trainingPage.contains(trainingQuiz)) trainingPage.appendChild(trainingQuiz);
   var mainNav = document.querySelector('.main-nav');
   if (mainNav) mainNav.addEventListener('click', function (e) {
     var link = e.target.closest('a.nav-link[href^="#"]');
