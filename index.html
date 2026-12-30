@@ -1867,8 +1867,28 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 <p><b>Состав КП:</b> подбор моделей и резервирования по опросному листу, конфигурация наружных блоков и фреоновых трасс, электрика (токи, кабели, автоматы), опции по объекту, интеграция в BMS, сроки поставки, монтаж/ПНР, сервис и ЗиП.</p>
 <p><b>Что продавец может сам (автономность):</b> определить форм-фактор и серию по П8; прикинуть тепловую нагрузку (ИТ-кВт + приток); взять прикидку воздуха по П9; отправить клиенту буклеты PDF; заполнить опросный лист вместе с заказчиком; сверить электрику по таблицам; показать сравнение серий. <b>Когда звать инженера:</b> нет данных по тепловыделению; DLC/жидкостные зоны; высота объекта выше 1000 м; резервирование выше 2N; сложная интеграция BMS; торговые условия и скидки.</p>
 <p class="hint">Чек-лист П11: □ объект классифицирован по П8; □ мощность прикинута (1 кВт ИТ ≈ 1 кВт тепла); □ воздух прикинут по П9; □ электрика сверена по таблицам; □ буклеты отправлены; □ опросный лист заполнен; □ инженер подключён там, где нужно по списку выше; □ КП собрано.</p>
+<template id="training-quiz-template">
+<div class="quiz-card" id="quiz-001">
+  <h2>Тест для самопроверки — 10 вариантов × 14 вопросов</h2>
+  <p class="hint">После изучения ветки Продажи (П1–П11) пройдите тест: 10 разных вариантов по 14 вопросов в каждом. Каждый запуск случайно даёт один из вариантов — можно повторять, пока не закрепите материал. На каждый вопрос — четыре ответа, после выбора система отметит правильно/неправильно и объяснит верный ответ. Порог «мост усвоен» — 80 %.</p>
+  <div class="quiz-start" id="quiz-002">
+    <p>Выберите кнопку — система случайно выберет один из 10 вариантов. Каждый вариант покрывает свой раздел: основы, линейку, серии Струна/Фотон/Бозон/Квант, электрику и монтаж, резервирование, расчёты и подбор, BMS и нормативку, продажу.</p>
+    <div class="quiz-info">
+      <span>10 вариантов</span>
+      <span>14 вопросов в каждом</span>
+      <span>Порог: 80 %</span>
+      <span>С разъяснениями</span>
+    </div>
+    <button class="btn btn-yellow" id="quiz-btn-start" onclick="quizStart()">Пройти тест</button>
+  </div>
+  <div id="quiz-003" style="display:none"></div>
+</div>
+</template>
+
 </section><style>
 .quiz-card{border:2px solid #1b3a5c;border-radius:12px;padding:28px;background:#f8fafc;margin:34px 0}
+#quiz-001{display:none!important}
+body:has(#page-training:not([hidden])) #quiz-001{display:block!important}
 .quiz-card h2{color:#1b3a5c;margin:0 0 10px}
 .quiz-start{text-align:center;padding:10px 0}
 .quiz-start p{max-width:720px;margin:8px auto;color:#33475b}
@@ -1898,21 +1918,7 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 @media print{.quiz-card{border:none;background:#fff}}
 </style>
 
-<div class="quiz-card" id="quiz-001">
-  <h2>Тест для самопроверки — 10 вариантов × 14 вопросов</h2>
-  <p class="hint">После изучения ветки Продажи (П1–П11) пройдите тест: 10 разных вариантов по 14 вопросов в каждом. Каждый запуск случайно даёт один из вариантов — можно повторять, пока не закрепите материал. На каждый вопрос — четыре ответа, после выбора система отметит правильно/неправильно и объяснит верный ответ. Порог «мост усвоен» — 80 %.</p>
-  <div class="quiz-start" id="quiz-002">
-    <p>Выберите кнопку — система случайно выберет один из 10 вариантов. Каждый вариант покрывает свой раздел: основы, линейку, серии Струна/Фотон/Бозон/Квант, электрику и монтаж, резервирование, расчёты и подбор, BMS и нормативку, продажу.</p>
-    <div class="quiz-info">
-      <span>10 вариантов</span>
-      <span>14 вопросов в каждом</span>
-      <span>Порог: 80 %</span>
-      <span>С разъяснениями</span>
-    </div>
-    <button class="btn btn-yellow" id="quiz-btn-start" onclick="quizStart()">Пройти тест</button>
-  </div>
-  <div id="quiz-003" style="display:none"></div>
-</div>
+
 <h2>Дальше</h2>
   <p>Прочитали — применяйте: «Подбор» сделает предварительный подбор, «Инженерия» считает теплопритоки, электрику и энергию (25 калькуляторов). Для углубления — очные курсы ГК «Системотехника» для партнёров и персонала заказчиков: программа по прецизионному охлаждению с практикой на испытательных стендах. <a class="btn btn-outline" href="#contacts">Записаться на курс</a></p>
 </section>
@@ -2620,16 +2626,31 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
   function fmtRub(v) { return Math.round(v).toLocaleString('ru-RU') + ' ₽'; }
 
   /* ---------- Навигация ---------- */
-  function route() {
-    var id = (location.hash || '#home').slice(1);
+  function route(requestedId) {
+    var id = requestedId || (location.hash || '#home').slice(1);
     if (!document.getElementById('page-' + id)) id = 'home';
     document.querySelectorAll('.site-page').forEach(function (p) { p.hidden = (p.id !== 'page-' + id); });
+    var quiz = document.getElementById('quiz-001');
+    if (quiz) quiz.hidden = (id !== 'training');
+    document.documentElement.setAttribute('data-page', id);
     document.querySelectorAll('.nav-link').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('href') === '#' + id);
     });
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  document.addEventListener('DOMContentLoaded', route);
+  /* Делегирование на document в capture-фазе: меню может быть перестроено
+     адаптивной шапкой, поэтому не привязываемся к одному экземпляру nav. */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.main-nav a.nav-link[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    var nextHash = link.getAttribute('href');
+    route(nextHash.slice(1));
+    if (location.hash !== nextHash) location.hash = nextHash;
+  }, true);
+  route();
 
   /* ---------- Экспресс-подбор ---------- */
   function expressSend() {
@@ -4315,6 +4336,7 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
   applyAdmin();
 })();
 </script>
+
 
 <script>
 (function () {
@@ -6482,6 +6504,18 @@ window.__impulTest = {
     var b = document.getElementById('ceBtn');
     if (b) b.click();
   }, false);
+})();
+</script>
+<script>
+(function () {
+  var page = document.getElementById("page-training");
+  var template = document.getElementById("training-quiz-template");
+  document.documentElement.setAttribute("data-quiz-mount", "page:" + !!page + ";template:" + !!template + ";content:" + !!(template && template.content));
+  if (!page || !template || !template.content) return;
+  page.appendChild(template.content);
+  var quiz = document.getElementById("quiz-001");
+  document.documentElement.setAttribute("data-quiz-mount", "mounted:" + !!(quiz && page.contains(quiz)));
+  if (quiz) quiz.hidden = (location.hash || "#home") !== "#training";
 })();
 </script>
 <script>
