@@ -1884,6 +1884,8 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 </div>
 </section><style>
 .quiz-card{border:2px solid #1b3a5c;border-radius:12px;padding:28px;background:#f8fafc;margin:34px 0}
+#quiz-001{display:none!important}
+body:has(#page-training:not([hidden])) #quiz-001{display:block!important}
 .quiz-card h2{color:#1b3a5c;margin:0 0 10px}
 .quiz-start{text-align:center;padding:10px 0}
 .quiz-start p{max-width:720px;margin:8px auto;color:#33475b}
@@ -2625,12 +2627,6 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     var id = (location.hash || '#home').slice(1);
     if (!document.getElementById('page-' + id)) id = 'home';
     document.querySelectorAll('.site-page').forEach(function (p) { p.hidden = (p.id !== 'page-' + id); });
-    var trainingQuiz = document.getElementById('quiz-001');
-    if (trainingQuiz) {
-      var showTrainingQuiz = id === 'training';
-      trainingQuiz.hidden = !showTrainingQuiz;
-      trainingQuiz.style.setProperty('display', showTrainingQuiz ? 'block' : 'none', 'important');
-    }
     document.querySelectorAll('.nav-link').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('href') === '#' + id);
     });
