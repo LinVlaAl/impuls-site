@@ -29,9 +29,11 @@ try:
     page.locator('#docSearch').fill('неизвестная модель');assert page.locator('.doc-model:visible').count()==0
     assert 'не найдены' in page.locator('#docResults').inner_text()
     page.locator('#docSearch').fill('')
-    for route in ['downloads','products','journal']:
+    for route in ['home','products','usecases','select','eng','training','survey','norms','downloads','journal','contacts']:
      page.goto(base+'#'+route,wait_until='networkidle')
      if route=='products':assert page.locator('#brochures .card').count()==4
+     assert page.locator('#quiz-001').count()==1
+     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, page.locator('#quiz-001').is_visible())
      if route=='journal':
       assert page.locator('.journal-article').count()==3
       page.locator('[data-journal-target]').last.click()
