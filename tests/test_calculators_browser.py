@@ -54,6 +54,17 @@ try:
         fill('selHum', 50); fill('selDt', 10); fill('selMargin', 10); click('selGo')
         assert page.locator('#selRows tr').count() > 0
         assert 'Рекомендация:' in text('selBest') or 'нет модели' in text('selBest')
+        # A model that passes airflow but fails sensible capacity must not be marked as suitable in the printable technical sheet.
+        fill('selPlacement', 'room'); fill('selSeries', 'S'); fill('selLoad', 5.6); fill('selShr', 1.0); fill('selRed', 'N'); fill('selVolt', 'any'); fill('selMargin', 0); fill('selDt', 10)
+        click('selGo')
+        rows = page.locator('#selRows tr')
+        assert rows.count() > 0
+        assert 'мало явной' in rows.first.text_content(), rows.first.text_content()
+        page.evaluate('window.print = () => {}')
+        click('selPdfBtn')
+        printable = page.locator('#printDoc').text_content()
+        assert 'недостаточная явная холодопроизводительность' in printable, printable
+        assert '✓ подходит' not in printable, printable
         page.locator('a.nav-link[href="#eng"]').click()
         page.wait_for_function("() => location.hash === '#eng' && !document.querySelector('#page-eng').hidden")
         assert page.locator('#page-eng').is_visible()
