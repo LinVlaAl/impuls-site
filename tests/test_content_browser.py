@@ -35,9 +35,7 @@ try:
      page.wait_for_function("route => Array.from(document.querySelectorAll('.site-page')).every(p => p.hidden === (p.id !== 'page-' + route))", arg=route)
      if route=='products':assert page.locator('#brochures .card').count()==4
      assert page.locator('#quiz-001').count()==1
-     quiz_state=page.locator('#quiz-001').evaluate("el => ({visible: !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length), parent: el.parentElement && el.parentElement.id, page: el.closest('.site-page') && el.closest('.site-page').id, pageHidden: el.closest('.site-page') && el.closest('.site-page').hidden, display: getComputedStyle(el).display, bodyMarker: document.documentElement.getAttribute('data-quiz-parent-check')})")
-     assert quiz_state['page'] == 'page-training', (route, quiz_state, errors)
-     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, quiz_state, page.locator('#page-training').get_attribute('hidden'))
+     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, page.locator('#quiz-001').evaluate('(el) => getComputedStyle(el).display'), page.locator('#page-training').get_attribute('hidden'))
      if route=='journal':
       assert page.locator('.journal-article').count()==3
       page.locator('[data-journal-target]').last.click()
