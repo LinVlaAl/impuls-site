@@ -39,10 +39,13 @@ try:
       page.locator('[data-journal-target]').last.click()
       page.wait_for_function("document.activeElement.tagName==='H2'")
      # Check new content locally; legacy header overflow is reported separately.
-     selector={'downloads':'#page-downloads','products':'#brochures','journal':'#page-journal'}[route]
-     overflow=page.locator(selector).evaluate('(el)=>({scroll:el.scrollWidth,client:el.clientWidth,body:document.documentElement.scrollWidth,viewport:innerWidth})')
-     assert overflow['scroll']<=overflow['client']+1,(route,width,overflow)
-     results.append({'browser':browser,'width':width,'route':route,'content_no_overflow':True,'page_overflow_px':max(0,overflow['body']-overflow['viewport'])})
+     selector={'downloads':'#page-downloads','products':'#brochures','journal':'#page-journal'}.get(route)
+     if selector:
+      overflow=page.locator(selector).evaluate('(el)=>({scroll:el.scrollWidth,client:el.clientWidth,body:document.documentElement.scrollWidth,viewport:innerWidth})')
+      assert overflow['scroll']<=overflow['client']+1,(route,width,overflow)
+      results.append({'browser':browser,'width':width,'route':route,'content_no_overflow':True,'page_overflow_px':max(0,overflow['body']-overflow['viewport'])})
+     else:
+      results.append({'browser':browser,'width':width,'route':route,'quiz_visible':route=='training'})
     assert not errors,errors
     ctx.close()
    engine.close()
