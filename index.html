@@ -4332,6 +4332,15 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 
 <script>
 (function () {
+  var page = document.getElementById('page-training');
+  var quiz = document.getElementById('quiz-001');
+  if (page && quiz && !page.contains(quiz)) page.appendChild(quiz);
+  document.documentElement.setAttribute('data-quiz-parent-check', quiz && quiz.closest('.site-page') ? quiz.closest('.site-page').id : 'outside-page');
+})();
+</script>
+
+<script>
+(function () {
   'use strict';
 
   var BREAKERS = [6,10,13,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400];
