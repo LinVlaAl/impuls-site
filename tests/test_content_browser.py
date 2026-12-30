@@ -30,10 +30,11 @@ try:
     assert 'не найдены' in page.locator('#docResults').inner_text()
     page.locator('#docSearch').fill('')
     for route in ['home','products','usecases','select','eng','training','survey','norms','downloads','journal','contacts']:
-     page.goto(base+'#'+route,wait_until='networkidle')
+     page.locator('.nav-link[href="#'+route+'"]').click()
+     page.locator('#page-'+route).wait_for(state='visible')
      if route=='products':assert page.locator('#brochures .card').count()==4
      assert page.locator('#quiz-001').count()==1
-     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, page.locator('#quiz-001').is_visible())
+     assert page.locator('#quiz-001').is_visible() == (route == 'training'), (route, page.locator('#quiz-001').is_visible(), page.locator('#page-training').get_attribute('hidden'))
      if route=='journal':
       assert page.locator('.journal-article').count()==3
       page.locator('[data-journal-target]').last.click()
