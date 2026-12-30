@@ -2634,14 +2634,16 @@ body:has(#page-training:not([hidden])) #quiz-001{display:block!important}
   }
   window.addEventListener('hashchange', route);
   document.addEventListener('DOMContentLoaded', route);
-  var mainNav = document.querySelector('.main-nav');
-  if (mainNav) mainNav.addEventListener('click', function (e) {
-    var link = e.target.closest('a.nav-link[href^="#"]');
+  /* Делегирование на document в capture-фазе: меню может быть перестроено
+     адаптивной шапкой, поэтому не привязываемся к одному экземпляру nav. */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.main-nav a.nav-link[href^="#"]');
     if (!link) return;
     e.preventDefault();
-    location.hash = link.getAttribute('href');
-    route();
-  });
+    var nextHash = link.getAttribute('href');
+    if (location.hash === nextHash) route();
+    else location.hash = nextHash;
+  }, true);
   route();
 
   /* ---------- Экспресс-подбор ---------- */
