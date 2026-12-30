@@ -81,9 +81,6 @@
   /* ---------- Страницы ---------- */
   main { max-width: 100%; margin: 0 auto; padding: 26px clamp(14px, 2.5vw, 44px) 60px; }
   .site-page[hidden] { display: none; }
-  /* Тест самопроверки существует только на вкладке «Обучение», даже при конфликте стилей. */
-  #quiz-001 { display: none !important; }
-  #page-training:not([hidden]) > #quiz-001 { display: block !important; }
   .page-title { font-size: 30px; line-height: 1.2; color: var(--accent-dark); margin: 8px 0 10px; font-weight: 800; letter-spacing: -.2px; }
   .lead { color: var(--muted); max-width: 780px; margin: 0 0 22px; font-size: 14.5px; }
   /* Главная */
