@@ -2625,16 +2625,14 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
     var id = (location.hash || '#home').slice(1);
     if (!document.getElementById('page-' + id)) id = 'home';
     document.querySelectorAll('.site-page').forEach(function (p) { p.hidden = (p.id !== 'page-' + id); });
+    var trainingQuiz = document.getElementById('quiz-001');
+    if (trainingQuiz) trainingQuiz.style.display = (id === 'training') ? 'block' : 'none';
     document.querySelectorAll('.nav-link').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('href') === '#' + id);
     });
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
-  /* Keep the self-check inside the training page even if malformed surrounding markup causes browser foster-parenting. */
-  var trainingPage = document.getElementById('page-training');
-  var trainingQuiz = document.getElementById('quiz-001');
-  if (trainingPage && trainingQuiz && !trainingPage.contains(trainingQuiz)) trainingPage.appendChild(trainingQuiz);
   var mainNav = document.querySelector('.main-nav');
   if (mainNav) mainNav.addEventListener('click', function (e) {
     var link = e.target.closest('a.nav-link[href^="#"]');
@@ -4330,14 +4328,6 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 })();
 </script>
 
-<script>
-(function () {
-  var page = document.getElementById('page-training');
-  var quiz = document.getElementById('quiz-001');
-  if (page && quiz && !page.contains(quiz)) page.appendChild(quiz);
-  document.documentElement.setAttribute('data-quiz-parent-check', quiz && quiz.closest('.site-page') ? quiz.closest('.site-page').id : 'outside-page');
-})();
-</script>
 
 <script>
 (function () {
