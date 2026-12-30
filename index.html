@@ -98,8 +98,6 @@
   /* ---------- Страницы ---------- */
   main { max-width: 100%; margin: 0 auto; padding: 26px clamp(14px, 2.5vw, 44px) 60px; }
   .site-page[hidden] { display: none; }
-  html:not([data-page="training"]) #quiz-001 { display: none !important; }
-  html[data-page="training"] #quiz-001 { display: block !important; }
   .page-title { font-size: 30px; line-height: 1.2; color: var(--accent-dark); margin: 8px 0 10px; font-weight: 800; letter-spacing: -.2px; }
   .lead { color: var(--muted); max-width: 780px; margin: 0 0 22px; font-size: 14.5px; }
   /* Главная */
@@ -1869,6 +1867,7 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
 <p><b>Состав КП:</b> подбор моделей и резервирования по опросному листу, конфигурация наружных блоков и фреоновых трасс, электрика (токи, кабели, автоматы), опции по объекту, интеграция в BMS, сроки поставки, монтаж/ПНР, сервис и ЗиП.</p>
 <p><b>Что продавец может сам (автономность):</b> определить форм-фактор и серию по П8; прикинуть тепловую нагрузку (ИТ-кВт + приток); взять прикидку воздуха по П9; отправить клиенту буклеты PDF; заполнить опросный лист вместе с заказчиком; сверить электрику по таблицам; показать сравнение серий. <b>Когда звать инженера:</b> нет данных по тепловыделению; DLC/жидкостные зоны; высота объекта выше 1000 м; резервирование выше 2N; сложная интеграция BMS; торговые условия и скидки.</p>
 <p class="hint">Чек-лист П11: □ объект классифицирован по П8; □ мощность прикинута (1 кВт ИТ ≈ 1 кВт тепла); □ воздух прикинут по П9; □ электрика сверена по таблицам; □ буклеты отправлены; □ опросный лист заполнен; □ инженер подключён там, где нужно по списку выше; □ КП собрано.</p>
+<template id="training-quiz-template">
 <div class="quiz-card" id="quiz-001">
   <h2>Тест для самопроверки — 10 вариантов × 14 вопросов</h2>
   <p class="hint">После изучения ветки Продажи (П1–П11) пройдите тест: 10 разных вариантов по 14 вопросов в каждом. Каждый запуск случайно даёт один из вариантов — можно повторять, пока не закрепите материал. На каждый вопрос — четыре ответа, после выбора система отметит правильно/неправильно и объяснит верный ответ. Порог «мост усвоен» — 80 %.</p>
@@ -1884,6 +1883,8 @@ body.dark select:disabled, body.dark .field select:disabled, body.dark .field te
   </div>
   <div id="quiz-003" style="display:none"></div>
 </div>
+</template>
+
 </section><style>
 .quiz-card{border:2px solid #1b3a5c;border-radius:12px;padding:28px;background:#f8fafc;margin:34px 0}
 #quiz-001{display:none!important}
@@ -6503,6 +6504,16 @@ window.__impulTest = {
     var b = document.getElementById('ceBtn');
     if (b) b.click();
   }, false);
+})();
+</script>
+<script>
+(function () {
+  var page = document.getElementById("page-training");
+  var template = document.getElementById("training-quiz-template");
+  if (!page || !template || !template.content) return;
+  page.appendChild(template.content);
+  var quiz = document.getElementById("quiz-001");
+  if (quiz) quiz.hidden = (location.hash || "#home") !== "#training";
 })();
 </script>
 <script>
